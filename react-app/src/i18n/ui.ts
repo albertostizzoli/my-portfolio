@@ -51,6 +51,7 @@ const it = {
     last: 'Ultimo progetto',
   },
   loader: { welcome: 'Benvenuto', loading: 'Caricamento' },
+  notFound: { title: 'Pagina non trovata', home: 'Torna alla home' },
   prefs: {
     toLight: 'Passa al tema chiaro',
     toDark: 'Passa al tema scuro',
@@ -110,6 +111,7 @@ const en: UiStrings = {
     last: 'Last project',
   },
   loader: { welcome: 'Welcome', loading: 'Loading' },
+  notFound: { title: 'Page not found', home: 'Back to home' },
   prefs: {
     toLight: 'Switch to light theme',
     toDark: 'Switch to dark theme',

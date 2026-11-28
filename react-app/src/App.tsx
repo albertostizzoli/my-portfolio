@@ -1,30 +1,20 @@
 import { useEffect, useState } from 'react'
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Loader from './components/Loader'
+import ScrollManager from './components/ScrollManager'
 import { PreferencesProvider } from './context/PreferencesProvider'
-import MockupPreview from './MockupPreview'
-import MockupProject from './MockupProject'
+import HomePage from './pages/HomePage'
+import NotFoundPage from './pages/NotFoundPage'
+import ProjectPage from './pages/ProjectPage'
 
-// Come il vecchio scrollBehavior di vue-router: hash -> sezione, altrimenti in cima
-function ScrollManager() {
-  const { pathname, hash } = useLocation()
-  useEffect(() => {
-    if (hash) {
-      requestAnimationFrame(() => document.querySelector(hash)?.scrollIntoView())
-    } else {
-      window.scrollTo({ top: 0, behavior: 'instant' })
-    }
-  }, [pathname, hash])
-  return null
-}
+const LOADER_DURATION_MS = 3000
 
-// Rotte temporanee del mockup: nel resto della Fase 3 diventano le 2 pagine definitive
 export default function App() {
   const [loading, setLoading] = useState(true)
 
-  // il loader resta visibile 3 secondi, come nel vecchio sito Vue
+  // il loader "Benvenuto" / "Welcome" resta visibile 3 secondi, come nel vecchio sito Vue
   useEffect(() => {
-    const id = setTimeout(() => setLoading(false), 3000)
+    const id = setTimeout(() => setLoading(false), LOADER_DURATION_MS)
     return () => clearTimeout(id)
   }, [])
 
@@ -36,8 +26,9 @@ export default function App() {
         <BrowserRouter>
           <ScrollManager />
           <Routes>
-            <Route path="/" element={<MockupPreview />} />
-            <Route path="/project/:id" element={<MockupProject />} />
+            <Route path="/" element={<HomePage />} />
+            <Route path="/project/:id" element={<ProjectPage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </BrowserRouter>
       )}

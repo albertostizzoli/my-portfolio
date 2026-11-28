@@ -8,7 +8,7 @@ export default function Loader() {
     <div
       role="status"
       aria-label={t.loader.loading}
-      className="loader-root fixed inset-0 z-[100] flex flex-col items-center justify-center gap-8 bg-bg px-5"
+      className="loader-root fixed inset-0 z-100 flex flex-col items-center justify-center gap-8 bg-bg px-5"
     >
       <svg viewBox="0 0 400 90" className="w-full max-w-md" aria-hidden="true">
         <text
