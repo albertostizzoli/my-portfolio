@@ -1,3 +1,5 @@
+import type { Localized } from '../i18n/types'
+
 export type SkillType = 'FRONT-END' | 'BACK-END' | 'DATABASE' | 'DEVOPS & TOOLS'
 
 export interface Skill {
@@ -6,12 +8,12 @@ export interface Skill {
   type: SkillType
 }
 
-export const skillFilters: { value: SkillType | ''; label: string }[] = [
-  { value: '', label: 'Tutte' },
-  { value: 'FRONT-END', label: 'Front-End' },
-  { value: 'BACK-END', label: 'Back-End' },
-  { value: 'DATABASE', label: 'Database' },
-  { value: 'DEVOPS & TOOLS', label: 'DevOps & Tools' },
+export const skillFilters: { value: SkillType | ''; label: Localized<string> }[] = [
+  { value: '', label: { it: 'Tutte', en: 'All' } },
+  { value: 'FRONT-END', label: { it: 'Front-End', en: 'Front-End' } },
+  { value: 'BACK-END', label: { it: 'Back-End', en: 'Back-End' } },
+  { value: 'DATABASE', label: { it: 'Database', en: 'Database' } },
+  { value: 'DEVOPS & TOOLS', label: { it: 'DevOps & Tools', en: 'DevOps & Tools' } },
 ]
 
 export const skills: Skill[] = [

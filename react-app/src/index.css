@@ -8,6 +8,10 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
+  --color-info: var(--info);
+  --color-danger: var(--danger);
+  --color-tok-key: var(--tok-key);
+  --color-tok-num: var(--tok-num);
   --font-display: var(--f-display);
   --font-body: var(--f-body);
   --font-mono: var(--f-mono);
@@ -21,10 +25,47 @@
   --line: #232734;
   --accent: #a3e635;
   --accent-fg: #0b0d12;
+  --info: #38bdf8;
+  --danger: #f87171;
+  --tok-key: #7dd3fc;
+  --tok-num: #fcd34d;
+  /* card con foto: immagine attenuata e sfumatura dello sfondo (tema scuro) */
+  --media-img-opacity: 0.5;
+  --media-img-opacity-hover: 0.7;
+  --scrim-from: var(--bg);
+  --scrim-via: color-mix(in srgb, var(--bg) 60%, transparent);
+  --media-fg: var(--fg);
+  --media-accent: var(--accent);
+  --media-chip-bg: color-mix(in srgb, var(--bg) 70%, transparent);
+  --media-chip-border: var(--line);
   --radius: 14px;
   --f-display: 'Space Grotesk', system-ui, sans-serif;
   --f-body: 'Space Grotesk', system-ui, sans-serif;
   --f-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Tema chiaro: stile IDE chiaro, testi ad alto contrasto (>= 4.5:1) */
+:root[data-theme='light'] {
+  --bg: #f6f8fa;
+  --surface: #ffffff;
+  --fg: #1f2328;
+  --muted: #59636e;
+  --line: #d1d9e0;
+  --accent: #1a7f37;
+  --accent-fg: #ffffff;
+  --info: #0969da;
+  --danger: #cf222e;
+  --tok-key: #0550ae;
+  --tok-num: #953800;
+  /* tema chiaro: foto a piena luminosità, scrim scuro e testo chiaro in basso */
+  --media-img-opacity: 1;
+  --media-img-opacity-hover: 1;
+  --scrim-from: rgb(0 0 0 / 0.82);
+  --scrim-via: rgb(0 0 0 / 0.35);
+  --media-fg: #ffffff;
+  --media-accent: #bef264;
+  --media-chip-bg: rgb(0 0 0 / 0.5);
+  --media-chip-border: rgb(255 255 255 / 0.28);
 }
 
 html {
@@ -124,5 +165,34 @@ body {
   .loader-bar {
     transform: scaleX(1);
     animation: none;
+  }
+}
+
+/* ---------- scrollbar a tema ---------- */
+html {
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 999px;
+  border: 3px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+@supports (-moz-appearance: none) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) var(--bg);
   }
 }

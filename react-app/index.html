@@ -4,6 +4,14 @@
     <meta charset="UTF-8" />
     <link rel="icon" href="/img/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- applica subito il tema salvato, prima del rendering, per evitare il "flash" del tema sbagliato -->
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'
+        var l = localStorage.getItem('lang')
+        if (l === 'en' || l === 'it') document.documentElement.lang = l
+      } catch (e) {}
+    </script>
     <title>Alberto Stizzoli | Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

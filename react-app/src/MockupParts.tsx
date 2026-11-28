@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
-import { Check, Copy, FileText, Menu, Send, X } from 'lucide-react'
+import { Check, ChevronDown, Copy, FileText, Globe, Menu, Moon, Send, Sun, X } from 'lucide-react'
 import { contactEmail, navItems, socialLinks, type SocialLink } from './data/profile'
+import { usePreferences } from './context/preferences'
+import { languageNames, languages } from './i18n/types'
+
+const CURRENT_YEAR = new Date().getFullYear()
 
 /* ---------- icone brand (lucide v1 non le include più) ---------- */
 export function GithubIcon({ size = 20 }: { size?: number }) {
@@ -23,27 +27,6 @@ export function SocialIcon({ icon, size }: { icon: SocialLink['icon']; size?: nu
   return <FileText size={size} />
 }
 
-/* ---------- scorciatoie da tastiera ---------- */
-export function useShortcuts(handlers: Record<string, () => void>) {
-  const ref = useRef(handlers)
-  ref.current = handlers
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const el = e.target as HTMLElement | null
-      const typing = !!el && (['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName) || el.isContentEditable)
-      if (e.metaKey || e.ctrlKey || e.altKey) return
-      if (typing && e.key !== 'Escape') return
-      const fn = ref.current[e.key]
-      if (fn) {
-        e.preventDefault()
-        fn()
-      }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [])
-}
-
 /* ---------- titolo sezione stile codice ---------- */
 export function SectionTitle({ n, label }: { n: string; label: string }) {
   return (
@@ -58,7 +41,7 @@ export function SectionTitle({ n, label }: { n: string; label: string }) {
 
 export function Section({ id, children, tint = false }: { id: string; children: ReactNode; tint?: boolean }) {
   return (
-    <section id={id} className={`scroll-mt-20 py-20 md:py-28 ${tint ? 'bg-surface/40' : ''}`}>
+    <section id={id} className={`scroll-mt-24 py-20 md:py-28 ${tint ? 'bg-surface/40' : ''}`}>
       <div className="mx-auto max-w-6xl px-5 md:px-8">{children}</div>
     </section>
   )
@@ -94,6 +77,7 @@ export function StatusBadge() {
 
 /* ---------- copia email con feedback ---------- */
 export function CopyEmailButton({ className = '' }: { className?: string }) {
+  const { t } = usePreferences()
   const [copied, setCopied] = useState(false)
   const timer = useRef<number | undefined>(undefined)
 
@@ -125,56 +109,154 @@ export function CopyEmailButton({ className = '' }: { className?: string }) {
       } ${className}`}
     >
       {copied ? <Check size={16} /> : <Copy size={16} />}
-      {copied ? 'copiato negli appunti!' : contactEmail}
+      {copied ? t.copy.copied : contactEmail}
     </button>
+  )
+}
+
+/* ---------- menu lingua a tendina (scala con qualsiasi numero di lingue) ---------- */
+function LanguageMenu() {
+  const { lang, setLang, t } = usePreferences()
+  const [open, setOpen] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const onPointer = (e: PointerEvent) => {
+      if (!root.current?.contains(e.target as Node)) setOpen(false)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      const items = Array.from(root.current?.querySelectorAll<HTMLButtonElement>('[role="option"]') ?? [])
+      const i = items.indexOf(document.activeElement as HTMLButtonElement)
+      if (e.key === 'Escape') {
+        e.stopPropagation() // chiude solo il menu, senza far scattare l'Esc "indietro" della pagina
+        setOpen(false)
+        root.current?.querySelector<HTMLButtonElement>('button')?.focus()
+      } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault()
+        e.stopPropagation()
+        const next = e.key === 'ArrowDown' ? (i + 1) % items.length : (i - 1 + items.length) % items.length
+        items[next]?.focus()
+      }
+    }
+    document.addEventListener('pointerdown', onPointer)
+    document.addEventListener('keydown', onKey)
+    // porta il focus sulla lingua attiva, per usare subito la tastiera
+    root.current?.querySelector<HTMLButtonElement>('[aria-selected="true"]')?.focus()
+    return () => {
+      document.removeEventListener('pointerdown', onPointer)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  return (
+    <div ref={root} className="relative">
+      <button
+        onClick={() => setOpen(!open)}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={`${t.prefs.language}: ${languageNames[lang]}`}
+        className="glow-card flex h-8 items-center gap-1.5 rounded-lg border border-line px-2.5 font-mono text-xs font-bold uppercase text-muted hover:text-accent"
+      >
+        <Globe size={14} />
+        {lang}
+        <ChevronDown size={14} className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
+      </button>
+      {open && (
+        <div
+          role="listbox"
+          aria-label={t.prefs.language}
+          className="absolute right-0 top-full z-40 mt-2 min-w-40 overflow-hidden rounded-xl border border-line bg-surface p-1 font-mono text-sm shadow-xl"
+        >
+          {languages.map((l) => (
+            <button
+              key={l}
+              role="option"
+              aria-selected={lang === l}
+              lang={l}
+              onClick={() => {
+                setLang(l)
+                setOpen(false)
+              }}
+              className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left transition-colors duration-150 hover:bg-accent/10 focus-visible:bg-accent/10 focus-visible:outline-none ${
+                lang === l ? 'text-accent' : 'text-fg'
+              }`}
+            >
+              <span>{languageNames[l]}</span>
+              {lang === l ? <Check size={14} /> : <span className="text-xs uppercase text-muted">{l}</span>}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+/* ---------- toggle tema + menu lingua ---------- */
+export function PrefsControls() {
+  const { theme, toggleTheme, t } = usePreferences()
+  return (
+    <div className="flex items-center gap-2">
+      <LanguageMenu />
+      <button
+        onClick={toggleTheme}
+        aria-label={theme === 'dark' ? t.prefs.toLight : t.prefs.toDark}
+        title={theme === 'dark' ? t.prefs.toLight : t.prefs.toDark}
+        className="glow-card flex h-8 w-8 items-center justify-center rounded-lg border border-line text-muted hover:text-accent"
+      >
+        {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+      </button>
+    </div>
   )
 }
 
 /* ---------- navbar ---------- */
 export function Navbar() {
+  const { lang, t } = usePreferences()
   const [open, setOpen] = useState(false)
   return (
-    <header className="sticky top-0 z-30 px-3">
-      <nav className="mx-auto mt-4 max-w-5xl rounded-3xl border border-line bg-surface/70 backdrop-blur-md">
-        <div className="flex items-center justify-between px-5 py-3">
-          <a href="#home" className="flex items-center gap-2 font-mono text-sm font-bold">
-            <span>
-              <span className="text-accent">~/</span>alberto
-            </span>
+    <header className="sticky top-0 z-30 px-3 pt-4">
+      <nav className="mx-auto max-w-5xl rounded-3xl border border-line bg-surface/70 backdrop-blur-md">
+        <div className="flex items-center justify-between gap-3 px-5 py-3">
+          <a href="#home" className="font-mono text-sm font-bold">
+            <span className="text-accent">~/</span>alberto
           </a>
-          <ul className="hidden items-center gap-6 font-mono text-xs md:flex">
+          <ul className="hidden items-center gap-5 font-mono text-xs lg:flex">
             {navItems.map((n, i) => (
               <li key={n.id}>
                 <a
                   href={`#${n.id}`}
-                  title={`Scorciatoia da tastiera: premi ${i + 1}`}
+                  title={t.nav.shortcutTip(i + 1)}
                   aria-keyshortcuts={String(i + 1)}
                   className="text-muted transition-colors duration-200 hover:text-accent"
                 >
                   <span className="mr-1 text-accent">{n.index}</span>
-                  {n.label}
+                  {n.label[lang]}
                 </a>
               </li>
             ))}
           </ul>
-          <div className="hidden items-center gap-3 md:flex">
-            {socialLinks.map((s) => (
-              <a key={s.label} href={s.href} aria-label={s.label} className="text-muted transition-colors hover:text-accent">
-                <SocialIcon icon={s.icon} size={18} />
-              </a>
-            ))}
+          <div className="flex items-center gap-3">
+            <div className="hidden items-center gap-3 sm:flex">
+              {socialLinks.map((s) => (
+                <a key={s.href} href={s.href} aria-label={s.label[lang]} className="text-muted transition-colors hover:text-accent">
+                  <SocialIcon icon={s.icon} size={18} />
+                </a>
+              ))}
+            </div>
+            <PrefsControls />
+            <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label={t.prefs.menu} aria-expanded={open}>
+              {open ? <X size={22} /> : <Menu size={22} />}
+            </button>
           </div>
-          <button className="md:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
-            {open ? <X size={22} /> : <Menu size={22} />}
-          </button>
         </div>
         {open && (
-          <ul className="flex flex-col gap-1 border-t border-line px-5 py-3 font-mono md:hidden">
+          <ul className="flex flex-col gap-1 border-t border-line px-5 py-3 font-mono lg:hidden">
             {navItems.map((n) => (
               <li key={n.id}>
                 <a href={`#${n.id}`} onClick={() => setOpen(false)} className="block py-2 text-lg">
                   <span className="mr-2 text-accent">{n.index}</span>
-                  {n.label}
+                  {n.label[lang]}
                 </a>
               </li>
             ))}
@@ -187,14 +269,15 @@ export function Navbar() {
 
 /* ---------- footer ---------- */
 export function Footer() {
+  const { lang } = usePreferences()
   return (
     <footer className="border-t border-line py-14 text-center">
       <ul className="mb-6 flex justify-center gap-4">
         {socialLinks.map((s) => (
-          <li key={s.label}>
+          <li key={s.href}>
             <a
               href={s.href}
-              aria-label={s.label}
+              aria-label={s.label[lang]}
               className="glow-card flex h-12 w-12 items-center justify-center rounded-full border border-line text-muted hover:text-accent"
             >
               <SocialIcon icon={s.icon} size={20} />
@@ -204,7 +287,7 @@ export function Footer() {
       </ul>
       <p className="font-mono text-sm text-muted">
         <span className="text-accent">©</span>
-        {new Date().getFullYear()} Alberto Stizzoli
+        {CURRENT_YEAR} Alberto Stizzoli
       </p>
     </footer>
   )
@@ -216,13 +299,14 @@ interface FormValues {
   email: string
   message: string
 }
-type FormErrors = Partial<Record<keyof FormValues, string>>
+// gli errori sono solo "chiavi": il testo viene scelto al render nella lingua corrente
+type FormErrors = Partial<Record<keyof FormValues, true>>
 
 function validate(v: FormValues): FormErrors {
   const e: FormErrors = {}
-  if (v.name.trim().length < 2) e.name = 'Inserisci il tuo nome (almeno 2 caratteri).'
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) e.email = 'Inserisci un indirizzo email valido.'
-  if (v.message.trim().length < 10) e.message = 'Il messaggio deve avere almeno 10 caratteri.'
+  if (v.name.trim().length < 2) e.name = true
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) e.email = true
+  if (v.message.trim().length < 10) e.message = true
   return e
 }
 
@@ -232,6 +316,7 @@ const encode = (data: Record<string, string>) =>
     .join('&')
 
 export function ContactForm() {
+  const { t } = usePreferences()
   const [values, setValues] = useState<FormValues>({ name: '', email: '', message: '' })
   const [botField, setBotField] = useState('')
   const [errors, setErrors] = useState<FormErrors>({})
@@ -244,7 +329,7 @@ export function ContactForm() {
     if (touched[field]) setErrors(validate(next))
   }
   const blur = (field: keyof FormValues) => {
-    setTouched((t) => ({ ...t, [field]: true }))
+    setTouched((s) => ({ ...s, [field]: true }))
     setErrors(validate(values))
   }
 
@@ -278,7 +363,7 @@ export function ContactForm() {
 
   const field = (name: keyof FormValues) =>
     `w-full rounded-[10px] border bg-bg px-4 py-3 font-mono text-sm outline-none transition-all duration-200 placeholder:text-muted/60 focus:border-accent focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--accent)_20%,transparent)] ${
-      errors[name] ? 'border-red-500/70' : 'border-line'
+      errors[name] ? 'border-danger/70' : 'border-line'
     }`
 
   if (status === 'success')
@@ -287,10 +372,10 @@ export function ContactForm() {
         <span className="flex h-14 w-14 items-center justify-center rounded-full bg-accent/15 text-accent">
           <Check size={28} />
         </span>
-        <p className="text-lg font-bold">Messaggio inviato!</p>
-        <p className="text-sm text-muted">$ exit 0 — grazie, ti risponderò il prima possibile.</p>
+        <p className="text-lg font-bold">{t.form.successTitle}</p>
+        <p className="text-sm text-muted">{t.form.successText}</p>
         <button onClick={() => setStatus('idle')} className="mt-2 text-xs text-accent underline-offset-4 hover:underline">
-          invia un altro messaggio
+          {t.form.again}
         </button>
       </div>
     )
@@ -301,7 +386,7 @@ export function ContactForm() {
       {/* honeypot anti-spam: invisibile agli utenti */}
       <p className="hidden">
         <label>
-          Non compilare: <input name="bot-field" value={botField} onChange={(e) => setBotField(e.target.value)} tabIndex={-1} autoComplete="off" />
+          Non compilare / Do not fill: <input name="bot-field" value={botField} onChange={(e) => setBotField(e.target.value)} tabIndex={-1} autoComplete="off" />
         </label>
       </p>
 
@@ -310,26 +395,26 @@ export function ContactForm() {
           <span className="text-accent">const</span> name =
         </label>
         <input id="name" name="name" type="text" autoComplete="name" placeholder='"Mario Rossi"' value={values.name} onChange={(e) => update('name', e.target.value)} onBlur={() => blur('name')} aria-invalid={!!errors.name} className={field('name')} />
-        {errors.name && <p className="mt-1.5 font-mono text-xs text-red-400">{`// ${errors.name}`}</p>}
+        {errors.name && <p className="mt-1.5 font-mono text-xs text-danger">{`// ${t.form.errors.name}`}</p>}
       </div>
       <div>
         <label htmlFor="email" className="mb-1.5 block font-mono text-xs text-muted">
           <span className="text-accent">const</span> email =
         </label>
         <input id="email" name="email" type="email" autoComplete="email" placeholder='"mario@esempio.it"' value={values.email} onChange={(e) => update('email', e.target.value)} onBlur={() => blur('email')} aria-invalid={!!errors.email} className={field('email')} />
-        {errors.email && <p className="mt-1.5 font-mono text-xs text-red-400">{`// ${errors.email}`}</p>}
+        {errors.email && <p className="mt-1.5 font-mono text-xs text-danger">{`// ${t.form.errors.email}`}</p>}
       </div>
       <div>
         <label htmlFor="message" className="mb-1.5 block font-mono text-xs text-muted">
           <span className="text-accent">const</span> message =
         </label>
-        <textarea id="message" name="message" rows={5} placeholder='"Ciao Alberto, ti scrivo per..."' value={values.message} onChange={(e) => update('message', e.target.value)} onBlur={() => blur('message')} aria-invalid={!!errors.message} className={`${field('message')} resize-y`} />
-        {errors.message && <p className="mt-1.5 font-mono text-xs text-red-400">{`// ${errors.message}`}</p>}
+        <textarea id="message" name="message" rows={5} placeholder={t.form.messagePlaceholder} value={values.message} onChange={(e) => update('message', e.target.value)} onBlur={() => blur('message')} aria-invalid={!!errors.message} className={`${field('message')} resize-y`} />
+        {errors.message && <p className="mt-1.5 font-mono text-xs text-danger">{`// ${t.form.errors.message}`}</p>}
       </div>
 
       {status === 'error' && (
-        <p role="alert" className="rounded-[10px] border border-red-500/40 bg-red-500/10 px-4 py-3 font-mono text-xs text-red-300">
-          Errore durante l'invio. Riprova tra poco o scrivimi direttamente via email.
+        <p role="alert" className="rounded-[10px] border border-danger/40 bg-danger/10 px-4 py-3 font-mono text-xs text-danger">
+          {t.form.error}
         </p>
       )}
 
@@ -339,7 +424,7 @@ export function ContactForm() {
         className="inline-flex items-center gap-2 rounded-(--radius) bg-accent px-6 py-3 font-mono text-sm font-bold text-accent-fg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_24px_-4px_var(--accent)] disabled:opacity-60"
       >
         <Send size={16} />
-        {status === 'sending' ? 'invio in corso...' : 'send_message()'}
+        {status === 'sending' ? t.form.sending : 'send_message()'}
       </button>
     </form>
   )

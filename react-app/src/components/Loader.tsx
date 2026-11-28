@@ -1,10 +1,13 @@
+import { usePreferences } from '../context/preferences'
+
 // Loader iniziale "Benvenuto" in stile Dark Tech.
 // Dura ~3s come nel vecchio sito: la durata è gestita da chi lo monta (App).
 export default function Loader() {
+  const { t } = usePreferences()
   return (
     <div
       role="status"
-      aria-label="Caricamento"
+      aria-label={t.loader.loading}
       className="loader-root fixed inset-0 z-[100] flex flex-col items-center justify-center gap-8 bg-bg px-5"
     >
       <svg viewBox="0 0 400 90" className="w-full max-w-md" aria-hidden="true">
@@ -18,7 +21,7 @@ export default function Loader() {
           fontWeight="700"
           fontSize="64"
         >
-          Benvenuto
+          {t.loader.welcome}
         </text>
       </svg>
 

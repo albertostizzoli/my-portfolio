@@ -1,55 +1,38 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, FileText } from 'lucide-react'
 import { aboutBlocks, heroPhrases, profileImage, socialLinks } from './data/profile'
 import { skills, skillFilters, type SkillType } from './data/skills'
 import { experiences } from './data/experiences'
 import { projects, projectFilters, type ProjectType } from './data/projects'
-import { ContactForm, CopyEmailButton, Footer, Navbar, Section, SectionTitle, StatusBadge, Window, useShortcuts } from './MockupParts'
-
-/* ---------- effetto "macchina da scrivere" dell'hero ---------- */
-function useTypewriter(phrases: readonly string[], speed = 80): string[] {
-  const [typed, setTyped] = useState<string[]>(() => phrases.map(() => ''))
-  useEffect(() => {
-    let phrase = 0
-    let char = 0
-    const id = setInterval(() => {
-      if (char < phrases[phrase].length) {
-        const p = phrase
-        const c = char
-        setTyped((prev) => prev.map((t, i) => (i === p ? phrases[p].slice(0, c + 1) : t)))
-        char++
-      } else {
-        phrase++
-        char = 0
-        if (phrase >= phrases.length) clearInterval(id)
-      }
-    }, speed)
-    return () => clearInterval(id)
-  }, [phrases, speed])
-  return typed
-}
+import { usePreferences } from './context/preferences'
+import { useShortcuts } from './hooks/useShortcuts'
+import { useTypewriter } from './hooks/useTypewriter'
+import type { Localized } from './i18n/types'
+import { ContactForm, CopyEmailButton, Footer, Navbar, Section, SectionTitle, StatusBadge, Window } from './MockupParts'
 
 function FilterChips<T extends string>({
   options,
   value,
   onChange,
 }: {
-  options: { value: T | ''; label: string }[]
+  options: { value: T | ''; label: Localized<string> }[]
   value: T | ''
   onChange: (v: T | '') => void
 }) {
+  const { lang } = usePreferences()
   return (
     <div className="mb-8 flex flex-wrap gap-2 font-mono">
       {options.map((o) => (
         <button
-          key={o.label}
+          key={o.value}
           onClick={() => onChange(o.value)}
+          aria-pressed={value === o.value}
           className={`rounded-md border px-3 py-1.5 text-xs transition-all duration-200 ${
             value === o.value ? 'border-accent bg-accent text-accent-fg' : 'border-line text-muted hover:border-accent hover:text-fg'
           }`}
         >
-          --{o.label.toLowerCase()}
+          --{o.label[lang].toLowerCase()}
         </button>
       ))}
     </div>
@@ -58,7 +41,8 @@ function FilterChips<T extends string>({
 
 /* ---------- hero ---------- */
 function Hero() {
-  const [hello, name, job] = useTypewriter(heroPhrases)
+  const { lang, t } = usePreferences()
+  const [hello, name, job] = useTypewriter(heroPhrases[lang])
   return (
     <section
       id="home"
@@ -72,7 +56,7 @@ function Hero() {
       <div className="relative mx-auto w-full max-w-6xl px-5 md:px-8">
         <StatusBadge />
         <p className="mt-8 font-mono text-sm text-muted md:text-base">
-          <span className="text-accent">visitor@portfolio</span>:<span className="text-sky-400">~</span>$ whoami
+          <span className="text-accent">visitor@portfolio</span>:<span className="text-info">~</span>$ whoami
         </p>
         <p className="mt-3 font-mono text-lg text-accent">
           {'//'} {hello}&nbsp;
@@ -87,18 +71,18 @@ function Hero() {
             href="#projects"
             className="inline-flex items-center gap-2 rounded-(--radius) bg-accent px-6 py-3 font-semibold text-accent-fg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_24px_-4px_var(--accent)]"
           >
-            Vedi i progetti <ArrowRight size={18} />
+            {t.hero.cta} <ArrowRight size={18} />
           </a>
           <a
             href={socialLinks[1].href}
             className="glow-card inline-flex items-center gap-2 rounded-(--radius) border border-line bg-surface px-6 py-3 font-semibold"
           >
-            <FileText size={18} /> Curriculum
+            <FileText size={18} /> {socialLinks[1].label[lang]}
           </a>
           <CopyEmailButton />
         </div>
         <p className="mt-8 hidden items-center gap-2 font-mono text-sm text-muted md:flex">
-          Premi <span className="kbd">1</span>–<span className="kbd">5</span> per saltare alle sezioni
+          {t.hero.hintBefore} <span className="kbd">1</span>–<span className="kbd">5</span> {t.hero.hintAfter}
         </p>
       </div>
     </section>
@@ -107,15 +91,16 @@ function Hero() {
 
 /* ---------- chi sono (bento) ---------- */
 function Tok({ children, c }: { children: string; c: 'key' | 'str' | 'num' | 'punct' }) {
-  const color = { key: 'text-sky-300', str: 'text-accent', num: 'text-amber-300', punct: 'text-muted' }[c]
+  const color = { key: 'text-tok-key', str: 'text-accent', num: 'text-tok-num', punct: 'text-muted' }[c]
   return <span className={color}>{children}</span>
 }
 
 function About() {
+  const { lang, t } = usePreferences()
   const stack = ['React', 'Vue', 'Laravel', 'FastAPI']
   return (
     <Section id="about-me">
-      <SectionTitle n="01." label="Chi sono" />
+      <SectionTitle n="01." label={t.sections.about} />
       <div className="grid gap-4 md:grid-cols-6">
         <div className="glow-card overflow-hidden rounded-(--radius) border border-line bg-surface md:col-span-2 md:row-span-2">
           <img src={profileImage} alt="Alberto Stizzoli" className="h-full min-h-72 w-full object-cover" />
@@ -138,7 +123,7 @@ function About() {
             <Tok c="punct">{'],\n'}</Tok>
             {'  '}<Tok c="key">"counts"</Tok><Tok c="punct">{': { '}</Tok>
             <Tok c="key">"skills"</Tok><Tok c="punct">: </Tok><Tok c="num">{String(skills.length)}</Tok><Tok c="punct">, </Tok>
-            <Tok c="key">"experiences"</Tok><Tok c="punct">: </Tok><Tok c="num">{String(experiences.length)}</Tok><Tok c="punct">, </Tok>
+            <Tok c="key">"experiences"</Tok><Tok c="punct">: </Tok><Tok c="num">{String(experiences[lang].length)}</Tok><Tok c="punct">, </Tok>
             <Tok c="key">"projects"</Tok><Tok c="punct">: </Tok><Tok c="num">{String(projects.length)}</Tok>
             <Tok c="punct">{' }\n'}</Tok>
             <Tok c="punct">{'}'}</Tok>
@@ -146,7 +131,7 @@ function About() {
           </pre>
         </Window>
 
-        {aboutBlocks.map((b) => (
+        {aboutBlocks[lang].map((b) => (
           <div key={b.title} className="glow-card rounded-(--radius) border border-line bg-surface p-6 md:col-span-2">
             <h3 className="text-xl font-bold">{b.title}</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted">{b.text}</p>
@@ -159,11 +144,12 @@ function About() {
 
 /* ---------- competenze ---------- */
 function Skills() {
+  const { t } = usePreferences()
   const [filter, setFilter] = useState<SkillType | ''>('')
   const list = useMemo(() => skills.filter((s) => !filter || s.type === filter), [filter])
   return (
     <Section id="skills" tint>
-      <SectionTitle n="02." label="Competenze" />
+      <SectionTitle n="02." label={t.sections.skills} />
       <FilterChips options={skillFilters} value={filter} onChange={setFilter} />
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
         {list.map((s) => (
@@ -180,22 +166,25 @@ function Skills() {
 
 /* ---------- esperienze (stile git log) ---------- */
 function Experience() {
+  const { lang, t } = usePreferences()
   const [active, setActive] = useState(0)
-  const exp = experiences[active]
+  const list = experiences[lang]
+  const exp = list[active]
   return (
     <Section id="experience">
-      <SectionTitle n="03." label="Esperienze" />
+      <SectionTitle n="03." label={t.sections.experience} />
       <div className="grid gap-8 md:grid-cols-[280px_1fr]">
         <div className="flex gap-2 overflow-x-auto md:flex-col">
-          {experiences.map((e, i) => (
+          {list.map((e, i) => (
             <button
               key={e.title}
               onClick={() => setActive(i)}
+              aria-pressed={i === active}
               className={`glow-card shrink-0 rounded-(--radius) border px-4 py-3 text-left ${
                 i === active ? 'border-accent bg-accent/10' : 'border-line bg-surface text-muted'
               }`}
             >
-              <span className="block font-mono text-[11px] text-accent">● commit {String(experiences.length - i).padStart(2, '0')}</span>
+              <span className="block font-mono text-[11px] text-accent">● commit {String(list.length - i).padStart(2, '0')}</span>
               <span className="mt-1 block text-sm font-semibold text-fg">{e.title}</span>
               <span className="block font-mono text-xs">{e.period}</span>
             </button>
@@ -228,11 +217,12 @@ function Experience() {
 
 /* ---------- progetti (bento) ---------- */
 function Projects() {
+  const { t } = usePreferences()
   const [filter, setFilter] = useState<ProjectType | ''>('')
   const list = useMemo(() => projects.filter((p) => !filter || p.type === filter), [filter])
   return (
     <Section id="projects" tint>
-      <SectionTitle n="04." label="Progetti" />
+      <SectionTitle n="04." label={t.sections.projects} />
       <FilterChips options={projectFilters} value={filter} onChange={setFilter} />
       <div className="grid auto-rows-55 gap-4 md:grid-cols-3">
         {list.map((p, i) => (
@@ -246,20 +236,20 @@ function Projects() {
             <img
               src={p.image}
               alt={p.title}
-              className="absolute inset-0 h-full w-full object-cover opacity-50 transition-all duration-500 group-hover:scale-105 group-hover:opacity-70"
+              className="absolute inset-0 h-full w-full object-cover opacity-(--media-img-opacity) transition-all duration-500 group-hover:scale-105 group-hover:opacity-(--media-img-opacity-hover)"
             />
-            <div className="absolute inset-0 bg-linear-to-t from-bg via-bg/60 to-transparent" />
-            <div className="relative flex h-full flex-col justify-end p-5">
-              <span className="font-mono text-xs text-accent">
+            <div className="absolute inset-0 bg-linear-to-t from-(--scrim-from) via-(--scrim-via) to-transparent" />
+            <div className="relative flex h-full flex-col justify-end p-5 text-(--media-fg)">
+              <span className="font-mono text-xs text-(--media-accent)">
                 #{String(p.id).padStart(2, '0')} · {p.type}
               </span>
               <h3 className="mt-1 flex items-center gap-2 text-xl font-bold">
                 {p.title}
-                <ArrowUpRight size={18} className="text-accent opacity-0 transition-all duration-200 group-hover:opacity-100" />
+                <ArrowUpRight size={18} className="text-(--media-accent) opacity-0 transition-all duration-200 group-hover:opacity-100" />
               </h3>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {p.skills.map((s) => (
-                  <span key={s} className="rounded-md border border-line bg-bg/70 px-2 py-0.5 font-mono text-[10px]">
+                  <span key={s} className="rounded-md border border-(--media-chip-border) bg-(--media-chip-bg) px-2 py-0.5 font-mono text-[10px]">
                     {s}
                   </span>
                 ))}
@@ -274,28 +264,27 @@ function Projects() {
 
 /* ---------- contatti ---------- */
 function Contact() {
+  const { lang, t } = usePreferences()
   return (
     <Section id="contact">
-      <SectionTitle n="05." label="Contatti" />
+      <SectionTitle n="05." label={t.sections.contact} />
       <div className="grid gap-4 md:grid-cols-5">
         <div className="glow-card flex flex-col justify-between gap-8 rounded-(--radius) border border-line bg-surface p-6 md:col-span-2 md:p-8">
           <div>
             <StatusBadge />
-            <h3 className="mt-6 text-2xl font-bold">Costruiamo qualcosa insieme?</h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
-              Scrivimi per una collaborazione, un'opportunità di lavoro o anche solo per fare due chiacchiere sul codice.
-            </p>
+            <h3 className="mt-6 text-2xl font-bold">{t.contact.title}</h3>
+            <p className="mt-3 text-sm leading-relaxed text-muted">{t.contact.body}</p>
           </div>
           <div className="space-y-3">
             <CopyEmailButton className="w-full justify-center" />
             <div className="flex gap-3">
               {socialLinks.map((s) => (
                 <a
-                  key={s.label}
+                  key={s.href}
                   href={s.href}
                   className="glow-card flex-1 rounded-[10px] border border-line bg-bg py-2.5 text-center font-mono text-xs text-muted hover:text-accent"
                 >
-                  {s.label}
+                  {s.label[lang]}
                 </a>
               ))}
             </div>
@@ -311,6 +300,7 @@ function Contact() {
 
 /* ---------- pagina mockup (Home) ---------- */
 export default function MockupPreview() {
+  const { lang } = usePreferences()
   const jump = (id: string) => () => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
   useShortcuts({
     '1': jump('about-me'),
@@ -323,7 +313,8 @@ export default function MockupPreview() {
     <div className="min-h-screen bg-bg font-body text-fg">
       <Navbar />
       <main>
-        <Hero />
+        {/* key={lang}: al cambio lingua la digitazione dell'hero riparte da capo */}
+        <Hero key={lang} />
         <About />
         <Skills />
         <Experience />

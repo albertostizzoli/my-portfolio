@@ -1,28 +1,27 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react'
 import { projects } from './data/projects'
-import { Footer, GithubIcon, Window, useShortcuts } from './MockupParts'
+import { usePreferences } from './context/preferences'
+import { useShortcuts } from './hooks/useShortcuts'
+import { Footer, GithubIcon, PrefsControls, Window } from './MockupParts'
 
 type TabId = 'description' | 'technologies' | 'type' | 'links'
 
 // Le 4 schede del vecchio sito, presentate come file aperti in un editor
-const tabs: { id: TabId; label: string; file: string }[] = [
-  { id: 'description', label: 'Descrizione', file: 'README.md' },
-  { id: 'technologies', label: 'Tecnologie', file: 'stack.json' },
-  { id: 'type', label: 'Tipo', file: 'type.txt' },
-  { id: 'links', label: 'Links', file: 'links.sh' },
+const tabs: { id: TabId; file: string }[] = [
+  { id: 'description', file: 'README.md' },
+  { id: 'technologies', file: 'stack.json' },
+  { id: 'type', file: 'type.txt' },
+  { id: 'links', file: 'links.sh' },
 ]
 
-export default function MockupProject() {
-  const { id } = useParams()
+function ProjectView({ id }: { id: string | undefined }) {
+  const { lang, t } = usePreferences()
   const navigate = useNavigate()
   const index = projects.findIndex((p) => String(p.id) === id)
   const project = projects[index]
   const [active, setActive] = useState<TabId>('description')
-
-  // cambiando progetto riparto dalla scheda Descrizione
-  useEffect(() => setActive('description'), [id])
 
   const goBack = () => navigate('/#projects')
   const go = (delta: number) => {
@@ -52,28 +51,30 @@ export default function MockupProject() {
     )
 
   const slug = project.title.toLowerCase().replace(/\s+/g, '-')
+  const activeFile = tabs.find((tab) => tab.id === active)?.file
 
   return (
     <div className="min-h-screen bg-bg font-body text-fg">
       <div className="mx-auto max-w-6xl px-5 pb-16 pt-8 md:px-8">
-        {/* barra superiore: indietro + breadcrumb */}
+        {/* barra superiore: indietro + breadcrumb + navigazione progetti + preferenze */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4 font-mono text-sm">
           <Link
             to="/#projects"
             className="glow-card inline-flex items-center gap-2 rounded-[10px] border border-line bg-surface px-4 py-2 text-muted hover:text-accent"
           >
-            <ArrowLeft size={16} /> Indietro <span className="kbd">Esc</span>
+            <ArrowLeft size={16} /> {t.project.back} <span className="kbd">Esc</span>
           </Link>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
             <p className="text-muted">
-              <span className="text-accent">~/</span>progetti/<span className="text-fg">{slug}</span>
+              <span className="text-accent">~/</span>
+              {t.project.breadcrumb}/<span className="text-fg">{slug}</span>
             </p>
             {/* navigazione compatta tra progetti (stessa azione dei tasti ← →) */}
             <div className="flex gap-2">
               {[-1, 1].map((delta) => {
                 const target = projects[index + delta]
                 const Icon = delta < 0 ? ArrowLeft : ArrowRight
-                const label = delta < 0 ? 'Progetto precedente' : 'Progetto successivo'
+                const label = delta < 0 ? t.project.prev : t.project.next
                 const base = 'flex h-9 w-9 items-center justify-center rounded-[10px] border border-line bg-surface'
                 return target ? (
                   <Link
@@ -86,47 +87,53 @@ export default function MockupProject() {
                     <Icon size={16} />
                   </Link>
                 ) : (
-                  <span key={delta} aria-disabled="true" title={delta < 0 ? 'Primo progetto' : 'Ultimo progetto'} className={`${base} cursor-not-allowed text-muted opacity-40`}>
+                  <span
+                    key={delta}
+                    aria-disabled="true"
+                    title={delta < 0 ? t.project.first : t.project.last}
+                    className={`${base} cursor-not-allowed text-muted opacity-40`}
+                  >
                     <Icon size={16} />
                   </span>
                 )
               })}
             </div>
+            <PrefsControls />
           </div>
         </div>
 
         <p className="font-mono text-sm text-accent">
-          {'//'} progetto #{String(project.id).padStart(2, '0')} di {projects.length}
+          {'//'} {t.project.counter(String(project.id).padStart(2, '0'), projects.length)}
         </p>
         <h1 className="mt-2 text-4xl font-bold tracking-tight md:text-6xl">{project.title}</h1>
 
         <div className="mt-10 flex flex-col gap-4">
-          {/* anteprima */}
+          {/* anteprima a tutta larghezza */}
           <Window title={`${slug}/preview.png`}>
             <img src={project.image} alt={project.title} className="block w-full" />
           </Window>
 
           {/* editor con le schede */}
-          <Window title={`${slug}/${tabs.find((t) => t.id === active)?.file}`} className="flex flex-col">
+          <Window title={`${slug}/${activeFile}`} className="flex flex-col">
             <div role="tablist" className="flex overflow-x-auto border-b border-line bg-bg/60 font-mono text-xs">
-              {tabs.map((t, i) => (
+              {tabs.map((tab, i) => (
                 <button
-                  key={t.id}
+                  key={tab.id}
                   role="tab"
-                  aria-selected={active === t.id}
-                  onClick={() => setActive(t.id)}
+                  aria-selected={active === tab.id}
+                  onClick={() => setActive(tab.id)}
                   className={`shrink-0 border-r border-line px-4 py-3 transition-colors duration-200 ${
-                    active === t.id ? 'border-b-2 border-b-accent bg-surface text-fg' : 'text-muted hover:text-fg'
+                    active === tab.id ? 'border-b-2 border-b-accent bg-surface text-fg' : 'text-muted hover:text-fg'
                   }`}
                 >
                   <span className="mr-2 text-muted">{i + 1}</span>
-                  {t.label}
+                  {t.project.tabs[tab.id]}
                 </button>
               ))}
             </div>
 
             <div className="min-h-64 flex-1 p-6" role="tabpanel">
-              {active === 'description' && <p className="leading-relaxed text-muted">{project.description}</p>}
+              {active === 'description' && <p className="leading-relaxed text-muted">{project.description[lang]}</p>}
 
               {active === 'technologies' && (
                 <div className="flex flex-wrap gap-2 font-mono text-sm">
@@ -153,7 +160,7 @@ export default function MockupProject() {
                       rel="noreferrer"
                       className="glow-card inline-flex items-center gap-3 rounded-[10px] border border-line bg-bg px-4 py-3"
                     >
-                      <ExternalLink size={16} className="text-accent" /> Visualizza Progetto
+                      <ExternalLink size={16} className="text-accent" /> {t.project.viewProject}
                     </a>
                   )}
                   <a
@@ -170,13 +177,13 @@ export default function MockupProject() {
 
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line bg-bg/60 px-4 py-2 font-mono text-[11px] text-muted">
               <span>
-                <span className="kbd">1</span>–<span className="kbd">4</span> schede
+                <span className="kbd">1</span>–<span className="kbd">4</span> {t.project.hintTabs}
               </span>
               <span>
-                <span className="kbd">←</span> <span className="kbd">→</span> progetti
+                <span className="kbd">←</span> <span className="kbd">→</span> {t.project.hintProjects}
               </span>
               <span>
-                <span className="kbd">Esc</span> indietro
+                <span className="kbd">Esc</span> {t.project.hintBack}
               </span>
             </div>
           </Window>
@@ -201,4 +208,10 @@ export default function MockupProject() {
       <Footer />
     </div>
   )
+}
+
+// la key rimonta la vista quando cambia progetto, così si riparte dalla scheda "Descrizione"
+export default function MockupProject() {
+  const { id } = useParams()
+  return <ProjectView key={id} id={id} />
 }

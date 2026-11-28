@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import Loader from './components/Loader'
+import { PreferencesProvider } from './context/PreferencesProvider'
 import MockupPreview from './MockupPreview'
 import MockupProject from './MockupProject'
 
@@ -27,15 +28,19 @@ export default function App() {
     return () => clearTimeout(id)
   }, [])
 
-  if (loading) return <Loader />
-
   return (
-    <BrowserRouter>
-      <ScrollManager />
-      <Routes>
-        <Route path="/" element={<MockupPreview />} />
-        <Route path="/project/:id" element={<MockupProject />} />
-      </Routes>
-    </BrowserRouter>
+    <PreferencesProvider>
+      {loading ? (
+        <Loader />
+      ) : (
+        <BrowserRouter>
+          <ScrollManager />
+          <Routes>
+            <Route path="/" element={<MockupPreview />} />
+            <Route path="/project/:id" element={<MockupProject />} />
+          </Routes>
+        </BrowserRouter>
+      )}
+    </PreferencesProvider>
   )
 }
