@@ -1,69 +1,96 @@
-# Benvenuto
+# Alberto Stizzoli · Portfolio
 
-Ciao! Mi chiamo **Alberto Stizzoli** e sono un **Full-Stack Web Developer**. Benvenuto nel mio portfolio!
+Portfolio personale con estetica **Dark Tech / Bento**, pensato come un piccolo ambiente da sviluppatore
+(finestre terminale, titoli stile commento, scorciatoie da tastiera).
 
----
-## Tecnologie Usate
- - VUE.JS: Vue.js è un framework JavaScript progressivo per costruire interfacce utente. Si focalizza sulla reattività e sull'integrazione graduale, il che lo rende particolarmente adatto per lo sviluppo di applicazioni web moderne e dinamiche.
+## Stack
 
- - VUE-ROUTER: Vue-Router è una libreria di routing ufficiale per Vue.js. Gestisce la navigazione tra le diverse viste (pagine) in un'applicazione Vue, consentendo di associare le URL a componenti specifici per un'esperienza utente dinamica e fluida.
+- **React 19** + **TypeScript** (Vite)
+- **Tailwind CSS v4** (token colore come variabili CSS)
+- **react-router-dom** per il routing
+- **lucide-react** per le icone (le icone dei brand sono SVG inline locali)
+- Font: *Space Grotesk* e *JetBrains Mono* (Google Fonts)
 
- - VUE3-CAROUSEL: Vue3-Carousel è una libreria di componenti per Vue 3, che fornisce un carosello (slider) di immagini o contenuti. È utile per visualizzare contenuti dinamici, come immagini o card, in un formato interattivo e scorrevole.
+## Funzionalità
 
- - BOOTSTRAP CSS: Bootstrap è una popolare libreria CSS open-source che facilita la creazione di siti web e applicazioni responsive. Fornisce una serie di stili predefiniti per elementi HTML, componenti UI, e layout, riducendo il tempo di sviluppo e migliorando la consistenza visiva.
+- **Dark / Light Mode** – Dark di default; il Light è un tema "IDE chiaro" ad alto contrasto.
+  La scelta è salvata in `localStorage` e applicata prima del render (nessun lampo del tema sbagliato).
+- **Bilingue IT / EN** – italiano di default, menu a tendina nella Navbar, scelta salvata in `localStorage`.
+  Tradotti interfaccia, loader, dati dei progetti, esperienze e testi di presentazione.
+- **Loader "Benvenuto" / "Welcome"** all'apertura del sito (3 secondi).
+- **Home** con 5 sezioni: Chi sono, Competenze, Esperienze, Progetti, Contatti (con filtri per competenze e progetti).
+- **Dettaglio progetto** (`/project/:id`) in stile editor, con 4 schede e navigazione tra progetti.
+- **Pagina 404** per rotte o progetti inesistenti.
+- **Form di contatto** per [Netlify Forms](https://docs.netlify.com/forms/setup/) con validazione client-side,
+  honeypot anti-spam e messaggio di conferma.
+- **Copia email** con feedback visivo.
+- **Scorciatoie da tastiera**
 
- - SASS: SASS (Syntactically Awesome Stylesheets) è un'estensione di CSS che introduce funzionalità come variabili, mixin, e annidamento, rendendo il codice CSS più modulare, riutilizzabile e manutenibile.
+  | Dove | Tasti | Azione |
+  |---|---|---|
+  | Home | `1`–`5` | salta alla sezione |
+  | Dettaglio progetto | `Esc` | torna alla Home |
+  | Dettaglio progetto | `←` `→` | progetto precedente / successivo |
+  | Dettaglio progetto | `1`–`4` | cambia scheda |
 
- - FONTAWESOME: FontAwesome è una libreria di icone vettoriali che offre una vasta gamma di icone scalabili, facilmente personalizzabili con CSS. È spesso usata per aggiungere icone visive nei progetti web, migliorando l'interfaccia utente e l'accessibilità.
+## Comandi
 
- - GSAP: GSAP (GreenSock Animation Platform) è una libreria JavaScript potente e flessibile per creare animazioni ad alte prestazioni nel browser. Permette di animare proprietà CSS, SVG, posizione, scala, rotazione, colore, opacità 
+```bash
+npm install      # installa le dipendenze
+npm run dev      # avvia il server di sviluppo
+npm run build    # controllo TypeScript + build di produzione in dist/
+npm run preview  # anteprima della build
+npm run lint     # oxlint
+```
 
+## Struttura
 
-## Struttura del Portfolio
+```
+src/
+├── App.tsx                 # loader + routing (/, /project/:id, *)
+├── pages/                  # HomePage, ProjectPage, NotFoundPage
+├── components/
+│   ├── layout/             # Navbar, Footer, PrefsControls, LanguageMenu
+│   ├── home/               # Hero, About, DeveloperCard, Skills, Experience, Projects, Contact
+│   ├── project/            # ProjectTopBar, ProjectEditor
+│   ├── contact/            # ContactForm (Netlify Forms)
+│   ├── ui/                 # Window, Section, SectionTitle, FilterChips, StatusBadge, CopyEmailButton, icons
+│   ├── Loader.tsx
+│   └── ScrollManager.tsx   # scroll alle sezioni (#hash) / in cima al cambio pagina
+├── context/                # PreferencesProvider (tema + lingua) e hook usePreferences
+├── hooks/                  # useShortcuts, useTypewriter
+├── i18n/                   # tipi delle lingue e dizionario dei testi dell'interfaccia (ui.ts)
+├── data/                   # profile, skills, experiences, projects (tipizzati e bilingue)
+└── index.css               # Tailwind + token dei temi (dark/light)
+public/
+├── img/                    # foto del profilo e screenshot dei progetti
+├── skills/                 # icone delle tecnologie (locali, nessun CDN)
+└── _redirects              # fallback SPA per Netlify
+```
 
-Il portfolio è composto da due pagine principali:  
-- **Home Page**: la pagina principale del sito.  
-- **Single Project**: una pagina dedicata ai dettagli di un singolo progetto.
+## Come modificare i contenuti
 
-### **Home Page**
+- **Progetti, competenze, esperienze, testi di presentazione**: file in `src/data/`.
+  I testi traducibili hanno la forma `{ it: '...', en: '...' }` (tipo `Localized<T>`).
+- **Email di contatto e link social**: `src/data/profile.ts`.
+- **Testi dell'interfaccia**: `src/i18n/ui.ts`.
+- **Colori dei temi**: variabili CSS in `src/index.css` (`:root` per il Dark, `:root[data-theme='light']` per il Light).
 
-La Home Page include:  
-- Una **Navbar** che consente di navigare facilmente tra le sezioni sulla destra e sulla sinistra con i collegamenti ai miei profili **LinkedIn**, **GitHub** e al mio **CV**.
+### Aggiungere una lingua
 
----
+1. In `src/i18n/types.ts`: aggiungi il codice al tipo `Lang`, a `languages` e il nome in `languageNames`.
+2. In `src/i18n/ui.ts`: aggiungi la traduzione dell'interfaccia.
+3. In `src/data/`: aggiungi la lingua ai valori `Localized`.
 
-## Sezioni del Portfolio
+TypeScript segnala come errore di build ogni traduzione mancante.
 
-### **Chi Sono**
+## Deploy su Netlify
 
-Una breve sezione che include una mia presentazione accompagnata dalla mia immagine di profilo.
-
-### **Skills**
-
-Rappresentazione delle mie competenze tramite un **carosello** che mostra i linguaggi di programmazione e le tecnologie che ho studiato.
-
-### **Esperienze**
-
-Sezione dedicata alle mie esperienze, sia **professionali** che **formative**, selezionabili tramite un apposito **menu a tendina**.
-
-### **Progetti**
-
-In questa sezione è possibile visualizzare i miei progetti. Grazie a un **filtro**, gli utenti possono esplorare progetti in base alla loro categoria o tipologia.
-
----
-
-## **Pagina Single Project**
-
-Questa pagina fornisce una descrizione dettagliata di ciascun progetto, comprensiva di:  
-- **Descrizione del progetto**  
-- **Tipologia di progetto**  
-- **Tecnologie utilizzate**  
-- **Link al repository GitHub**  
-
----
-
-Se hai suggerimenti o vuoi discutere di opportunità di collaborazione, non esitare a contattarmi! 😊
-
-
-
-
+- **Base directory**: vuota (il progetto è nella root del repository)
+- **Variabile d'ambiente**: `NODE_VERSION` = `22` (Vite 8 richiede Node 20.19+ o 22.12+)
+- **Build command**: `npm run build`
+- **Publish directory**: `dist`
+- `public/_redirects` fa funzionare i link diretti a `/project/:id`.
+- **Form**: in `index.html` c'è un form "fantasma" con `name="contact"` che permette a Netlify di rilevarlo al deploy
+  (l'app è una SPA). I campi devono restare `name`, `email`, `message` (+ honeypot `bot-field`).
+  In `npm run dev` l'invio è simulato; quello reale funziona solo su Netlify.
