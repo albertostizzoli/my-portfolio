@@ -1,5 +1,6 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import Loader from './components/Loader'
 import MockupPreview from './MockupPreview'
 import MockupProject from './MockupProject'
 
@@ -16,8 +17,18 @@ function ScrollManager() {
   return null
 }
 
-// Rotte temporanee del mockup: in Fase 3 diventano le 2 pagine definitive
+// Rotte temporanee del mockup: nel resto della Fase 3 diventano le 2 pagine definitive
 export default function App() {
+  const [loading, setLoading] = useState(true)
+
+  // il loader resta visibile 3 secondi, come nel vecchio sito Vue
+  useEffect(() => {
+    const id = setTimeout(() => setLoading(false), 3000)
+    return () => clearTimeout(id)
+  }, [])
+
+  if (loading) return <Loader />
+
   return (
     <BrowserRouter>
       <ScrollManager />

@@ -74,3 +74,55 @@ body {
     opacity: 0;
   }
 }
+
+/* ---------- loader "Benvenuto" ---------- */
+.loader-text {
+  fill: transparent;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation:
+    loader-draw 1.6s ease-in-out 0.3s forwards,
+    loader-fill 0.6s ease-out 1.7s forwards;
+}
+.loader-bar {
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: loader-progress 2.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.loader-root {
+  animation: loader-out 0.4s ease-in 2.6s forwards;
+}
+@keyframes loader-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes loader-fill {
+  to {
+    fill: var(--accent);
+    filter: drop-shadow(0 0 12px color-mix(in srgb, var(--accent) 60%, transparent));
+  }
+}
+@keyframes loader-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes loader-out {
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader-text {
+    stroke-dashoffset: 0;
+    fill: var(--accent);
+    animation: none;
+  }
+  .loader-bar {
+    transform: scaleX(1);
+    animation: none;
+  }
+}

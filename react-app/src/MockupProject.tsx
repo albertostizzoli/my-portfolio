@@ -64,9 +64,35 @@ export default function MockupProject() {
           >
             <ArrowLeft size={16} /> Indietro <span className="kbd">Esc</span>
           </Link>
-          <p className="text-muted">
-            <span className="text-accent">~/</span>progetti/<span className="text-fg">{slug}</span>
-          </p>
+          <div className="flex items-center gap-4">
+            <p className="text-muted">
+              <span className="text-accent">~/</span>progetti/<span className="text-fg">{slug}</span>
+            </p>
+            {/* navigazione compatta tra progetti (stessa azione dei tasti ← →) */}
+            <div className="flex gap-2">
+              {[-1, 1].map((delta) => {
+                const target = projects[index + delta]
+                const Icon = delta < 0 ? ArrowLeft : ArrowRight
+                const label = delta < 0 ? 'Progetto precedente' : 'Progetto successivo'
+                const base = 'flex h-9 w-9 items-center justify-center rounded-[10px] border border-line bg-surface'
+                return target ? (
+                  <Link
+                    key={delta}
+                    to={`/project/${target.id}`}
+                    title={`${label}: ${target.title} (${delta < 0 ? '←' : '→'})`}
+                    aria-label={`${label}: ${target.title}`}
+                    className={`glow-card ${base} text-muted hover:text-accent`}
+                  >
+                    <Icon size={16} />
+                  </Link>
+                ) : (
+                  <span key={delta} aria-disabled="true" title={delta < 0 ? 'Primo progetto' : 'Ultimo progetto'} className={`${base} cursor-not-allowed text-muted opacity-40`}>
+                    <Icon size={16} />
+                  </span>
+                )
+              })}
+            </div>
+          </div>
         </div>
 
         <p className="font-mono text-sm text-accent">
@@ -74,10 +100,10 @@ export default function MockupProject() {
         </p>
         <h1 className="mt-2 text-4xl font-bold tracking-tight md:text-6xl">{project.title}</h1>
 
-        <div className="mt-10 grid gap-4 lg:grid-cols-2">
+        <div className="mt-10 flex flex-col gap-4">
           {/* anteprima */}
           <Window title={`${slug}/preview.png`}>
-            <img src={project.image} alt={project.title} className="w-full object-cover" />
+            <img src={project.image} alt={project.title} className="block w-full" />
           </Window>
 
           {/* editor con le schede */}

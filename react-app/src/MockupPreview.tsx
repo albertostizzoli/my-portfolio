@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, FileText } from 'lucide-react'
-import { aboutBlocks, heroPhrases, profileImage, shortcutsHint, socialLinks } from './data/profile'
+import { aboutBlocks, heroPhrases, profileImage, socialLinks } from './data/profile'
 import { skills, skillFilters, type SkillType } from './data/skills'
 import { experiences } from './data/experiences'
 import { projects, projectFilters, type ProjectType } from './data/projects'
@@ -97,8 +97,8 @@ function Hero() {
           </a>
           <CopyEmailButton />
         </div>
-        <p className="mt-8 hidden font-mono text-xs text-muted md:block">
-          <span className="kbd">1</span>–<span className="kbd">5</span> salta alle sezioni
+        <p className="mt-8 hidden items-center gap-2 font-mono text-sm text-muted md:flex">
+          Premi <span className="kbd">1</span>–<span className="kbd">5</span> per saltare alle sezioni
         </p>
       </div>
     </section>
@@ -331,9 +331,6 @@ export default function MockupPreview() {
         <Contact />
       </main>
       <Footer />
-      <div className="fixed bottom-4 right-4 z-40 hidden rounded-full border border-line bg-surface/90 px-4 py-2 font-mono text-[11px] text-muted backdrop-blur md:block">
-        {shortcutsHint}
-      </div>
     </div>
   )
 }

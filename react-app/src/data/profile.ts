@@ -51,7 +51,4 @@ export const aboutBlocks: AboutBlock[] = [
   },
 ]
 
-// TODO: sostituisci con la tua email pubblica di contatto
-export const contactEmail = 'tua-email@esempio.it'
-
-export const shortcutsHint = '1–5 sezioni'
+export const contactEmail = 'albertostizzoli60@gmail.com'

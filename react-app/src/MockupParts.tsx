@@ -138,15 +138,19 @@ export function Navbar() {
       <nav className="mx-auto mt-4 max-w-5xl rounded-3xl border border-line bg-surface/70 backdrop-blur-md">
         <div className="flex items-center justify-between px-5 py-3">
           <a href="#home" className="flex items-center gap-2 font-mono text-sm font-bold">
-            <img src="/img/logo.png" alt="" className="h-7 w-7 rounded-full object-cover" />
-            <span className="hidden sm:inline">
+            <span>
               <span className="text-accent">~/</span>alberto
             </span>
           </a>
           <ul className="hidden items-center gap-6 font-mono text-xs md:flex">
-            {navItems.map((n) => (
+            {navItems.map((n, i) => (
               <li key={n.id}>
-                <a href={`#${n.id}`} className="text-muted transition-colors duration-200 hover:text-accent">
+                <a
+                  href={`#${n.id}`}
+                  title={`Scorciatoia da tastiera: premi ${i + 1}`}
+                  aria-keyshortcuts={String(i + 1)}
+                  className="text-muted transition-colors duration-200 hover:text-accent"
+                >
                   <span className="mr-1 text-accent">{n.index}</span>
                   {n.label}
                 </a>
