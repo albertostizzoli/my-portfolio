@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Check, ChevronDown, Globe } from 'lucide-react'
 import { usePreferences } from '../../context/preferences'
 import { languageNames, languages } from '../../i18n/types'
+import Tooltip from '../ui/Tooltip'
 
 // Menu lingua a tendina: scala con qualsiasi numero di lingue in `languages`
 export default function LanguageMenu() {
@@ -40,17 +41,19 @@ export default function LanguageMenu() {
 
   return (
     <div ref={root} className="relative">
-      <button
-        onClick={() => setOpen(!open)}
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        aria-label={`${t.prefs.language}: ${languageNames[lang]}`}
-        className="glow-card flex h-8 items-center gap-1.5 rounded-lg border border-line px-2.5 font-mono text-xs font-bold uppercase text-muted hover:text-accent"
-      >
-        <Globe size={14} />
-        {lang}
-        <ChevronDown size={14} className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
-      </button>
+      <Tooltip label={t.prefs.language} disabled={open}>
+        <button
+          onClick={() => setOpen(!open)}
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          aria-label={`${t.prefs.language}: ${languageNames[lang]}`}
+          className="glow-card flex h-8 items-center gap-1.5 rounded-lg border border-line px-2.5 font-mono text-xs font-bold uppercase text-muted hover:text-accent"
+        >
+          <Globe size={14} />
+          {lang}
+          <ChevronDown size={14} className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
+        </button>
+      </Tooltip>
       {open && (
         <div
           role="listbox"

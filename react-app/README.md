@@ -29,7 +29,7 @@ Portfolio personale con estetica **Dark Tech / Bento**, pensato come un piccolo 
   | Dove | Tasti | Azione |
   |---|---|---|
   | Home | `1`–`5` | salta alla sezione |
-  | Dettaglio progetto | `Esc` | torna ai progetti |
+  | Dettaglio progetto | `Esc` | torna alla Home |
   | Dettaglio progetto | `←` `→` | progetto precedente / successivo |
   | Dettaglio progetto | `1`–`4` | cambia scheda |
 

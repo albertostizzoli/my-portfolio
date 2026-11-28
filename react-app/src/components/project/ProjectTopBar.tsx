@@ -1,8 +1,9 @@
-import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import type { Project } from '../../data/projects'
 import { usePreferences } from '../../context/preferences'
 import PrefsControls from '../layout/PrefsControls'
+import SmoothLink from '../ui/SmoothLink'
+import Tooltip from '../ui/Tooltip'
 
 interface ProjectTopBarProps {
   slug: string
@@ -24,23 +25,27 @@ function ArrowButton({ target, direction }: ArrowProps) {
   const label = direction === 'prev' ? t.project.prev : t.project.next
   if (!target)
     return (
-      <span
-        aria-disabled="true"
-        title={direction === 'prev' ? t.project.first : t.project.last}
-        className={`${ARROW_BASE} cursor-not-allowed text-muted opacity-40`}
-      >
-        <Icon size={16} />
-      </span>
+      <Tooltip label={direction === 'prev' ? t.project.first : t.project.last}>
+        <span
+          role="img"
+          aria-disabled="true"
+          aria-label={direction === 'prev' ? t.project.first : t.project.last}
+          className={`${ARROW_BASE} cursor-not-allowed text-muted opacity-40`}
+        >
+          <Icon size={16} />
+        </span>
+      </Tooltip>
     )
   return (
-    <Link
-      to={`/project/${target.id}`}
-      title={`${label}: ${target.title} (${direction === 'prev' ? '←' : '→'})`}
-      aria-label={`${label}: ${target.title}`}
-      className={`glow-card ${ARROW_BASE} text-muted hover:text-accent`}
-    >
-      <Icon size={16} />
-    </Link>
+    <Tooltip label={target.title}>
+      <SmoothLink
+        to={`/project/${target.id}`}
+        aria-label={`${label}: ${target.title}`}
+        className={`glow-card ${ARROW_BASE} text-muted hover:text-accent`}
+      >
+        <Icon size={16} />
+      </SmoothLink>
+    </Tooltip>
   )
 }
 
@@ -49,12 +54,12 @@ export default function ProjectTopBar({ slug, previous, next }: ProjectTopBarPro
   const { t } = usePreferences()
   return (
     <div className="mb-8 flex flex-wrap items-center justify-between gap-4 font-mono text-sm">
-      <Link
-        to="/#projects"
+      <SmoothLink
+        to="/"
         className="glow-card inline-flex items-center gap-2 rounded-[10px] border border-line bg-surface px-4 py-2 text-muted hover:text-accent"
       >
         <ArrowLeft size={16} /> {t.project.back} <span className="kbd">Esc</span>
-      </Link>
+      </SmoothLink>
       <div className="flex flex-wrap items-center gap-4">
         <p className="text-muted">
           <span className="text-accent">~/</span>

@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { projectFilters, projects, type ProjectType } from '../../data/projects'
 import { usePreferences } from '../../context/preferences'
 import FilterChips from '../ui/FilterChips'
 import Section from '../ui/Section'
 import SectionTitle from '../ui/SectionTitle'
+import SmoothLink from '../ui/SmoothLink'
 
 // Sezione 04: progetti in bento grid con filtro; ogni card porta a /project/:id
 export default function Projects() {
@@ -18,7 +18,7 @@ export default function Projects() {
       <FilterChips options={projectFilters} value={filter} onChange={setFilter} />
       <div className="grid auto-rows-55 gap-4 md:grid-cols-3">
         {list.map((p, i) => (
-          <Link
+          <SmoothLink
             key={p.id}
             to={`/project/${p.id}`}
             className={`glow-card group relative overflow-hidden rounded-(--radius) border border-line bg-surface ${
@@ -47,7 +47,7 @@ export default function Projects() {
                 ))}
               </div>
             </div>
-          </Link>
+          </SmoothLink>
         ))}
       </div>
     </Section>

@@ -178,7 +178,7 @@ export default function ContactForm() {
         className="inline-flex items-center gap-2 rounded-(--radius) bg-accent px-6 py-3 font-mono text-sm font-bold text-accent-fg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_24px_-4px_var(--accent)] disabled:opacity-60"
       >
         <Send size={16} />
-        {status === 'sending' ? t.form.sending : 'send_message()'}
+        {status === 'sending' ? t.form.sending : t.form.send}
       </button>
     </form>
   )

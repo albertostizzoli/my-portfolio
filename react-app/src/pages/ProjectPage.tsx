@@ -1,18 +1,20 @@
 import { useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { projects } from '../data/projects'
 import type { TabId } from '../data/projectTabs'
 import { usePreferences } from '../context/preferences'
 import { useShortcuts } from '../hooks/useShortcuts'
+import { useSmoothNavigate } from '../hooks/useSmoothNavigate'
 import Footer from '../components/layout/Footer'
 import ProjectEditor from '../components/project/ProjectEditor'
+import ProjectPager from '../components/project/ProjectPager'
 import ProjectTopBar from '../components/project/ProjectTopBar'
 import Window from '../components/ui/Window'
 import NotFoundPage from './NotFoundPage'
 
 function ProjectView({ index }: { index: number }) {
   const { t } = usePreferences()
-  const navigate = useNavigate()
+  const navigate = useSmoothNavigate()
   const [tab, setTab] = useState<TabId>('description')
   const project = projects[index]
   const previous = projects[index - 1]
@@ -20,7 +22,7 @@ function ProjectView({ index }: { index: number }) {
   const slug = project.title.toLowerCase().replace(/\s+/g, '-')
 
   useShortcuts({
-    Escape: () => navigate('/#projects'),
+    Escape: () => navigate('/'),
     ArrowLeft: () => previous && navigate(`/project/${previous.id}`),
     ArrowRight: () => next && navigate(`/project/${next.id}`),
     '1': () => setTab('description'),
@@ -46,6 +48,8 @@ function ProjectView({ index }: { index: number }) {
           </Window>
           <ProjectEditor project={project} slug={slug} active={tab} onChange={setTab} />
         </div>
+
+        <ProjectPager previous={previous} next={next} />
       </div>
       <Footer />
     </div>

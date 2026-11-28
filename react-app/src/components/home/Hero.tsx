@@ -3,7 +3,6 @@ import { heroPhrases, socialLinks } from '../../data/profile'
 import { usePreferences } from '../../context/preferences'
 import { useTypewriter } from '../../hooks/useTypewriter'
 import CopyEmailButton from '../ui/CopyEmailButton'
-import StatusBadge from '../ui/StatusBadge'
 
 // Nota: HomePage monta l'Hero con key={lang}, così al cambio lingua la digitazione riparte da capo
 export default function Hero() {
@@ -21,8 +20,7 @@ export default function Hero() {
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,var(--bg)_75%)]" />
       <div className="relative mx-auto w-full max-w-6xl px-5 md:px-8">
-        <StatusBadge />
-        <p className="mt-8 font-mono text-sm text-muted md:text-base">
+        <p className="font-mono text-sm text-muted md:text-base">
           <span className="text-accent">visitor@portfolio</span>:<span className="text-info">~</span>$ whoami
         </p>
         <p className="mt-3 font-mono text-lg text-accent">

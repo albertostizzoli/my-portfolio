@@ -1,9 +1,27 @@
 import { useState } from 'react'
-import { experiences } from '../../data/experiences'
+import { experiences, type ExperienceItem } from '../../data/experiences'
 import { usePreferences } from '../../context/preferences'
+import { runStateTransition } from '../../lib/viewTransition'
 import Section from '../ui/Section'
 import SectionTitle from '../ui/SectionTitle'
 import Window from '../ui/Window'
+
+// Elenco puntato "+ voce" (con etichetta in grassetto facoltativa)
+function ItemList({ items }: { items: ExperienceItem[] }) {
+  return (
+    <ul className="mt-4 space-y-3">
+      {items.map((it) => (
+        <li key={it.text} className="flex gap-3 text-sm">
+          <span className="font-mono text-accent">+</span>
+          <span className="text-muted">
+            {it.label && <strong className="text-fg">{it.label} </strong>}
+            {it.text}
+          </span>
+        </li>
+      ))}
+    </ul>
+  )
+}
 
 // Sezione 03: esperienze in stile `git log` (elenco a sinistra, dettaglio a destra)
 export default function Experience() {
@@ -19,7 +37,7 @@ export default function Experience() {
           {list.map((e, i) => (
             <button
               key={e.title}
-              onClick={() => setActive(i)}
+              onClick={() => i !== active && runStateTransition(() => setActive(i))}
               aria-pressed={i === active}
               className={`glow-card shrink-0 rounded-(--radius) border px-4 py-3 text-left ${
                 i === active ? 'border-accent bg-accent/10' : 'border-line bg-surface text-muted'
@@ -38,17 +56,7 @@ export default function Experience() {
             <hr className="my-5 border-line" />
             <p className="leading-relaxed text-muted">{exp.intro}</p>
             {exp.listHeading && <h4 className="mt-6 font-mono text-sm font-bold text-accent">{`# ${exp.listHeading}`}</h4>}
-            <ul className="mt-4 space-y-3">
-              {exp.items.map((it) => (
-                <li key={it.text} className="flex gap-3 text-sm">
-                  <span className="font-mono text-accent">+</span>
-                  <span className="text-muted">
-                    {it.label && <strong className="text-fg">{it.label} </strong>}
-                    {it.text}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <ItemList items={exp.items} />
           </article>
         </Window>
       </div>

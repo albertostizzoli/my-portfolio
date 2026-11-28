@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { flushSync } from 'react-dom'
 import { languages, type Lang } from '../i18n/types'
 import { ui } from '../i18n/ui'
+import { runStateTransition } from '../lib/viewTransition'
 import { PreferencesContext, type Preferences, type Theme } from './preferences'
 
 const THEME_KEY = 'theme'
@@ -44,8 +46,32 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     writeStorage(LANG_KEY, lang)
   }, [lang])
 
-  const toggleTheme = useCallback(() => setTheme((t) => (t === 'dark' ? 'light' : 'dark')), [])
-  const setLang = useCallback((l: Lang) => setLangState(l), [])
+  // Cambio tema graduale: dissolvenza dell'intera pagina (View Transitions API);
+  // nei browser che non la supportano, transizione CSS sui colori; con "riduci movimento" il cambio è istantaneo.
+  const toggleTheme = useCallback(() => {
+    const next: Theme = theme === 'dark' ? 'light' : 'dark'
+    const root = document.documentElement
+    const apply = () => {
+      root.dataset.theme = next
+      flushSync(() => setTheme(next))
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      apply()
+    } else if (typeof document.startViewTransition === 'function') {
+      document.startViewTransition(apply)
+    } else {
+      root.classList.add('theme-fading')
+      apply()
+      window.setTimeout(() => root.classList.remove('theme-fading'), 450)
+    }
+  }, [theme])
+  // Cambio lingua graduale: stessa dissolvenza del tema
+  const setLang = useCallback(
+    (l: Lang) => {
+      if (l !== lang) runStateTransition(() => setLangState(l))
+    },
+    [lang],
+  )
 
   const value = useMemo<Preferences>(
     () => ({ lang, setLang, theme, toggleTheme, t: ui[lang] }),
