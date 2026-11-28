@@ -3,6 +3,7 @@ import { Menu, X } from 'lucide-react'
 import { navItems, socialLinks } from '../../data/profile'
 import { usePreferences } from '../../context/preferences'
 import { SocialIcon } from '../ui/icons'
+import Tooltip from '../ui/Tooltip'
 import PrefsControls from './PrefsControls'
 
 // Barra flottante semi-trasparente, sempre ferma in alto con 16px di spazio
@@ -21,7 +22,6 @@ export default function Navbar() {
               <li key={n.id}>
                 <a
                   href={`#${n.id}`}
-                  title={t.nav.shortcutTip(i + 1)}
                   aria-keyshortcuts={String(i + 1)}
                   className="text-muted transition-colors duration-200 hover:text-accent"
                 >
@@ -34,9 +34,11 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <div className="hidden items-center gap-3 sm:flex">
               {socialLinks.map((s) => (
-                <a key={s.href} href={s.href} aria-label={s.label[lang]} className="text-muted transition-colors hover:text-accent">
-                  <SocialIcon icon={s.icon} size={18} />
-                </a>
+                <Tooltip key={s.href} label={s.label[lang]}>
+                  <a href={s.href} aria-label={s.label[lang]} className="text-muted transition-colors hover:text-accent">
+                    <SocialIcon icon={s.icon} size={18} />
+                  </a>
+                </Tooltip>
               ))}
             </div>
             <PrefsControls />

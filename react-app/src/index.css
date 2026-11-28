@@ -72,6 +72,21 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Tailwind v4 lascia il cursore "freccia" sui pulsanti: mano con indice puntato su tutto ciò che è cliccabile */
+@layer base {
+  button:not(:disabled),
+  [role='button'],
+  [role='option'],
+  [role='tab'],
+  summary,
+  select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
 body {
   margin: 0;
   background: var(--bg);
@@ -85,7 +100,15 @@ body {
 
 /* micro-glow verde lime sui bordi delle card */
 .glow-card {
-  transition: border-color 200ms, box-shadow 200ms, transform 200ms;
+  /* Tailwind v4 sposta gli elementi con la proprietà `translate` (non `transform`): va elencata,
+     altrimenti il sollevamento in hover "scatta". Anche colore e sfondo passano gradualmente. */
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease,
+    translate 200ms ease,
+    color 200ms ease,
+    background-color 200ms ease;
 }
 .glow-card:hover,
 .glow-card:focus-visible {
@@ -195,4 +218,65 @@ html {
     scrollbar-width: thin;
     scrollbar-color: var(--line) var(--bg);
   }
+}
+
+/* ---------- cambio tema graduale ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: ease-in-out;
+}
+/* fallback senza View Transitions: i colori passano gradualmente */
+.theme-fading,
+.theme-fading *,
+.theme-fading *::before,
+.theme-fading *::after {
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease,
+    border-color 0.4s ease,
+    fill 0.4s ease,
+    stroke 0.4s ease,
+    box-shadow 0.4s ease !important;
+}
+
+/* ---------- modale (<dialog>) ---------- */
+.modal[open] {
+  animation: modal-in 180ms ease-out;
+}
+.modal[open]::backdrop {
+  animation: modal-fade 180ms ease-out;
+}
+/* chiusura: l'animazione di apertura al contrario */
+.modal[open][data-closing] {
+  animation: modal-out 180ms ease-in forwards;
+}
+.modal[open][data-closing]::backdrop {
+  animation: modal-fade-out 180ms ease-in forwards;
+}
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+@keyframes modal-out {
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+@keyframes modal-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes modal-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+/* con la modale aperta la pagina sotto non scorre */
+html:has(dialog[open]) {
+  overflow: hidden;
 }

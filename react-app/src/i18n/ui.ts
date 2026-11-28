@@ -3,9 +3,6 @@ import type { Lang } from './types'
 // Testi dell'interfaccia. `en` deve avere esattamente la stessa forma di `it`
 // (lo garantisce il tipo UiStrings): se manca una traduzione, TypeScript segnala l'errore.
 const it = {
-  nav: {
-    shortcutTip: (n: number) => `Scorciatoia da tastiera: premi ${n}`,
-  },
   hero: {
     cta: 'Vedi i progetti',
     hintBefore: 'Premi',
@@ -17,6 +14,19 @@ const it = {
     experience: 'Esperienze',
     projects: 'Progetti',
     contact: 'Contatti',
+  },
+  skills: {
+    main: 'in uso',
+    hint: 'Clicca su una competenza per i dettagli',
+    close: 'Chiudi',
+    legendMain: 'In uso nel lavoro attuale',
+    status: 'Stato',
+    inUse: 'In uso',
+    notInUse: 'Non in uso',
+    level: 'Livello',
+    levels: { 1: 'Base', 2: 'Intermedio', 3: 'Avanzato' } as Record<1 | 2 | 3, string>,
+    usedIn: 'Usata in',
+    projects: 'Progetti',
   },
   copy: { copied: 'copiato negli appunti!' },
   contact: {
@@ -30,6 +40,7 @@ const it = {
       message: 'Il messaggio deve avere almeno 10 caratteri.',
     },
     messagePlaceholder: '"Ciao Alberto, ti scrivo per..."',
+    send: 'invia_messaggio()',
     sending: 'invio in corso...',
     successTitle: 'Messaggio inviato!',
     successText: '$ exit 0 — grazie, ti risponderò il prima possibile.',
@@ -63,9 +74,6 @@ const it = {
 export type UiStrings = typeof it
 
 const en: UiStrings = {
-  nav: {
-    shortcutTip: (n) => `Keyboard shortcut: press ${n}`,
-  },
   hero: {
     cta: 'View projects',
     hintBefore: 'Press',
@@ -77,6 +85,19 @@ const en: UiStrings = {
     experience: 'Experience',
     projects: 'Projects',
     contact: 'Contact',
+  },
+  skills: {
+    main: 'in use',
+    hint: 'Click a skill for details',
+    close: 'Close',
+    legendMain: 'In use in my current job',
+    status: 'Status',
+    inUse: 'In use',
+    notInUse: 'Not in use',
+    level: 'Level',
+    levels: { 1: 'Basic', 2: 'Intermediate', 3: 'Advanced' },
+    usedIn: 'Used in',
+    projects: 'Projects',
   },
   copy: { copied: 'copied to clipboard!' },
   contact: {
@@ -90,6 +111,7 @@ const en: UiStrings = {
       message: 'The message must be at least 10 characters long.',
     },
     messagePlaceholder: `"Hi Alberto, I'm writing to..."`,
+    send: 'send_message()',
     sending: 'sending...',
     successTitle: 'Message sent!',
     successText: "$ exit 0 — thanks, I'll get back to you as soon as possible.",
