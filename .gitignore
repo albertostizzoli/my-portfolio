@@ -28,3 +28,6 @@ coverage
 *.sw?
 
 *.tsbuildinfo
+
+# File di lavoro con le istruzioni per Claude Code
+CLAUDE.md
