@@ -22,7 +22,7 @@ function ProjectView({ index }: { index: number }) {
   const slug = project.title.toLowerCase().replace(/\s+/g, '-')
 
   useShortcuts({
-    Escape: () => navigate('/'),
+    Escape: () => navigate('/#projects'),
     ArrowLeft: () => previous && navigate(`/project/${previous.id}`),
     ArrowRight: () => next && navigate(`/project/${next.id}`),
     '1': () => setTab('description'),
