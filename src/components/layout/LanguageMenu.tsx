@@ -47,7 +47,7 @@ export default function LanguageMenu() {
           aria-haspopup="listbox"
           aria-expanded={open}
           aria-label={`${t.prefs.language}: ${languageNames[lang]}`}
-          className="glow-card flex h-8 items-center gap-1.5 rounded-lg border border-line px-2.5 font-mono text-xs font-bold uppercase text-muted hover:text-accent"
+          className="glow-card flex h-8 items-center gap-1.5 rounded-xl border border-line px-2.5 font-mono text-xs font-bold uppercase text-muted hover:text-accent"
         >
           <Globe size={14} />
           {lang}
@@ -58,7 +58,7 @@ export default function LanguageMenu() {
         <div
           role="listbox"
           aria-label={t.prefs.language}
-          className="absolute right-0 top-full z-40 mt-2 min-w-40 overflow-hidden rounded-xl border border-line bg-surface p-1 font-mono text-sm shadow-xl"
+          className="absolute right-0 top-full z-40 mt-2 min-w-40 overflow-hidden rounded-2xl border border-line bg-surface p-1 font-mono text-sm shadow-xl"
         >
           {languages.map((l) => (
             <button
@@ -70,7 +70,7 @@ export default function LanguageMenu() {
                 setLang(l)
                 setOpen(false)
               }}
-              className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left transition-colors duration-150 hover:bg-accent/10 focus-visible:bg-accent/10 focus-visible:outline-none ${
+              className={`flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-left transition-colors duration-150 hover:bg-accent/10 focus-visible:bg-accent/10 focus-visible:outline-none ${
                 lang === l ? 'text-accent' : 'text-fg'
               }`}
             >

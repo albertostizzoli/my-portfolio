@@ -14,7 +14,7 @@ export default function PrefsControls() {
         <button
           onClick={toggleTheme}
           aria-label={label}
-          className="glow-card flex h-8 w-8 items-center justify-center rounded-lg border border-line text-muted hover:text-accent"
+          className="glow-card flex h-8 w-8 items-center justify-center rounded-xl border border-line text-muted hover:text-accent"
         >
           {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
         </button>

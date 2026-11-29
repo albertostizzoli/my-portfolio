@@ -4,18 +4,18 @@ export type SocialLink = {
   label: Localized<string>;
   href: string;
   icon: "github" | "cv" | "linkedin";
-}
+};
 
 export type NavItem = {
   index: string;
   label: Localized<string>;
   id: string;
-}
+};
 
 export type AboutBlock = {
   title: string;
   text: string;
-}
+};
 
 export const heroPhrases: Localized<readonly string[]> = {
   it: ["Mi chiamo", "Alberto Stizzoli", "e sono un Web & Mobile Developer"],
@@ -30,7 +30,7 @@ export const socialLinks: SocialLink[] = [
   },
   {
     label: { it: "Curriculum", en: "Resume" },
-    href: "https://drive.google.com/file/d/1UgzHFx3dXB5mqaGvGYH976smbG3e7hYS/view?usp=drive_link",
+    href: "https://drive.google.com/file/d/1W5MBbgpuE20l98RJdltTdPeXtHvkwAFO/view?usp=drive_link",
     icon: "cv",
   },
   {

@@ -25,7 +25,7 @@ export default function Contact() {
                 <a
                   key={s.href}
                   href={s.href}
-                  className="glow-card flex-1 rounded-[10px] border border-line bg-bg py-2.5 text-center font-mono text-xs text-muted hover:text-accent"
+                  className="glow-card flex-1 rounded-xl border border-line bg-bg py-2.5 text-center font-mono text-xs text-muted hover:text-accent"
                 >
                   {s.label[lang]}
                 </a>

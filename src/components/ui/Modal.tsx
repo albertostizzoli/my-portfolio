@@ -72,7 +72,7 @@ export default function Modal({ open, onClose, title, closeLabel, children }: Mo
                 type="button"
                 onClick={onClose}
                 aria-label={closeLabel}
-                className="flex h-7 w-7 items-center justify-center rounded-md text-muted transition-colors duration-200 hover:bg-accent/10 hover:text-accent"
+                className="flex h-7 w-7 items-center justify-center rounded-lg text-muted transition-colors duration-200 hover:bg-accent/10 hover:text-accent"
               >
                 <X size={16} />
               </button>

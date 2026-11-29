@@ -23,7 +23,7 @@ export default function FilterChips<T extends string>({ options, value, onChange
           key={o.value}
           onClick={() => value !== o.value && runStateTransition(() => onChange(o.value))}
           aria-pressed={value === o.value}
-          className={`rounded-md border px-3 py-1.5 text-xs transition-all duration-200 ${
+          className={`rounded-full border px-3 py-1.5 text-xs transition-all duration-200 ${
             value === o.value ? 'border-accent bg-accent text-accent-fg' : 'border-line bg-surface text-fg/85 hover:border-accent hover:text-fg'
           }`}
         >

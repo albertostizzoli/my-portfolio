@@ -121,7 +121,7 @@ body {
   padding: 0.1rem 0.4rem;
   border: 1px solid var(--line);
   border-bottom-width: 2px;
-  border-radius: 6px;
+  border-radius: 8px;
   background: var(--surface);
   color: var(--muted);
 }
@@ -343,16 +343,16 @@ html:has(dialog[open]) {
 }
 .grid-bg::after {
   background-image:
-    radial-gradient(circle 320px at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 12%, transparent), transparent),
-    radial-gradient(circle at 0 0, color-mix(in srgb, var(--accent) 80%, transparent) 2px, transparent 2.8px),
-    linear-gradient(color-mix(in srgb, var(--accent) 43%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--accent) 43%, transparent) 1px, transparent 1px);
+    radial-gradient(circle 320px at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 14%, transparent), transparent),
+    radial-gradient(circle at 0 0, color-mix(in srgb, var(--accent) 86%, transparent) 2px, transparent 2.8px),
+    linear-gradient(color-mix(in srgb, var(--accent) 48%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 48%, transparent) 1px, transparent 1px);
   background-size:
     100% 100%,
     var(--grid-size) var(--grid-size),
     var(--grid-size) var(--grid-size),
     var(--grid-size) var(--grid-size);
-  mask-image: radial-gradient(circle 235px at var(--mx, 50%) var(--my, 50%), #000 0%, transparent 100%);
+  mask-image: radial-gradient(circle 245px at var(--mx, 50%) var(--my, 50%), #000 0%, transparent 100%);
   opacity: 0;
   transition: opacity 0.35s ease;
 }
@@ -363,5 +363,21 @@ html:has(dialog[open]) {
 @media (hover: none) {
   .grid-bg::after {
     display: none;
+  }
+}
+
+/* ---------- ingresso graduale della pagina (quando si salta il loader) ---------- */
+/* stessa durata e curva della dissolvenza tra le pagine (View Transitions) */
+.page-fade-in {
+  animation: page-fade-in 0.45s ease-in-out;
+}
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-fade-in {
+    animation: none;
   }
 }

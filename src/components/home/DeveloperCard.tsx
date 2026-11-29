@@ -29,7 +29,14 @@ function Narrow({ children }: { children: ReactNode }) {
   return <span className="@[38rem]:hidden">{children}</span>;
 }
 
-const STACK = ["React", "React Native", "TypeScript", "Tailwind"];
+const STACK = [
+  "React",
+  "React Native",
+  "TypeScript",
+  "Tailwind",
+  "Git",
+  "macOS",
+];
 
 // Card "terminale" con i dati rapidi in formato JSON; i conteggi sono calcolati dai dati reali
 export default function DeveloperCard({
@@ -64,7 +71,7 @@ export default function DeveloperCard({
               {i < STACK.length - 1 && (
                 <>
                   <Tok c="punct">,</Tok>
-                  <Wide>{" "}</Wide>
+                  <Wide> </Wide>
                   <Narrow>{"\n    "}</Narrow>
                 </>
               )}
@@ -75,24 +82,24 @@ export default function DeveloperCard({
           {"  "}
           <Tok c="key">"counts"</Tok>
           <Tok c="punct">{": {"}</Tok>
-          <Wide>{" "}</Wide>
+          <Wide> </Wide>
           <Narrow>{"\n    "}</Narrow>
           <Tok c="key">"skills"</Tok>
           <Tok c="punct">: </Tok>
           <Tok c="num">{String(skills.length)}</Tok>
           <Tok c="punct">,</Tok>
-          <Wide>{" "}</Wide>
+          <Wide> </Wide>
           <Narrow>{"\n    "}</Narrow>
           <Tok c="key">"experiences"</Tok>
           <Tok c="punct">: </Tok>
           <Tok c="num">{String(experiences[lang].length)}</Tok>
           <Tok c="punct">,</Tok>
-          <Wide>{" "}</Wide>
+          <Wide> </Wide>
           <Narrow>{"\n    "}</Narrow>
           <Tok c="key">"projects"</Tok>
           <Tok c="punct">: </Tok>
           <Tok c="num">{String(projects.length)}</Tok>
-          <Wide>{" "}</Wide>
+          <Wide> </Wide>
           <Narrow>{"\n  "}</Narrow>
           <Tok c="punct">{"}\n"}</Tok>
           <Tok c="punct">{"}"}</Tok>

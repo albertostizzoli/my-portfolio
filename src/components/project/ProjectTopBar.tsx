@@ -11,7 +11,7 @@ type ProjectTopBarProps = {
   next: Project | undefined
 }
 
-const ARROW_BASE = 'flex h-9 w-9 items-center justify-center rounded-[10px] border border-line bg-surface'
+const ARROW_BASE = 'flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-surface'
 
 type ArrowProps = {
   target: Project | undefined
@@ -49,28 +49,40 @@ function ArrowButton({ target, direction }: ArrowProps) {
   )
 }
 
-// Barra in alto: indietro, breadcrumb, frecce tra progetti, tema e lingua
+// Barra in alto, identica alla Navbar della home: capsula flottante semi-trasparente, che scorre con la pagina (non è fissa)
+// con 16px di spazio sopra, e la griglia dello sfondo visibile tutto intorno.
+// Contenuto: indietro, breadcrumb, frecce tra progetti, tema e lingua.
+// Su schermi piccoli: prima riga "Indietro" + tema/lingua, seconda riga breadcrumb + frecce.
+// Da `md` in su tutto sta su una riga: Indietro a sinistra, il resto a destra.
 export default function ProjectTopBar({ slug, previous, next }: ProjectTopBarProps) {
   const { t } = usePreferences()
   return (
-    <div className="mb-8 flex flex-wrap items-center justify-between gap-4 font-mono text-sm">
-      <SmoothLink
-        to="/#projects"
-        className="glow-card inline-flex items-center gap-2 rounded-[10px] border border-line bg-surface px-4 py-2 text-muted hover:text-accent"
-      >
-        <ArrowLeft size={16} /> {t.project.back} <span className="kbd">Esc</span>
-      </SmoothLink>
-      <div className="flex flex-wrap items-center gap-4">
-        <p className="text-fg/85">
-          <span className="text-accent">~/</span>
-          {t.project.breadcrumb}/<span className="text-fg">{slug}</span>
-        </p>
-        <div className="flex gap-2">
-          <ArrowButton target={previous} direction="prev" />
-          <ArrowButton target={next} direction="next" />
+    <header className="relative z-30 px-3 pt-4">
+      <nav className="mx-auto max-w-5xl rounded-3xl border border-line bg-surface/70 backdrop-blur-md">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-5 py-3 font-mono text-sm">
+          <SmoothLink
+            to="/#projects"
+            className="glow-card order-1 inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2 text-muted hover:text-accent md:order-none"
+          >
+            <ArrowLeft size={16} /> {t.project.back} <span className="kbd hidden sm:inline">Esc</span>
+          </SmoothLink>
+          <div className="contents md:flex md:flex-wrap md:items-center md:gap-4">
+            <div className="order-3 flex w-full items-center justify-between gap-4 md:order-none md:w-auto md:justify-start">
+              <p className="text-fg/85">
+                <span className="text-accent">~/</span>
+                {t.project.breadcrumb}/<span className="text-fg">{slug}</span>
+              </p>
+              <div className="flex gap-2">
+                <ArrowButton target={previous} direction="prev" />
+                <ArrowButton target={next} direction="next" />
+              </div>
+            </div>
+            <div className="order-2 md:order-none">
+              <PrefsControls />
+            </div>
+          </div>
         </div>
-        <PrefsControls />
-      </div>
-    </div>
+      </nav>
+    </header>
   )
 }

@@ -81,7 +81,7 @@ export default function ContactForm() {
   }
 
   const fieldClass = (name: FieldName) =>
-    `w-full rounded-[10px] border bg-bg px-4 py-3 font-mono text-sm outline-none transition-all duration-200 placeholder:text-muted/60 focus:border-accent focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--accent)_20%,transparent)] ${
+    `w-full rounded-xl border bg-bg px-4 py-3 font-mono text-sm outline-none transition-all duration-200 placeholder:text-muted/60 focus:border-accent focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--accent)_20%,transparent)] ${
       errors[name] ? 'border-danger/70' : 'border-line'
     }`
 
@@ -167,7 +167,7 @@ export default function ContactForm() {
       </div>
 
       {status === 'error' && (
-        <p role="alert" className="rounded-[10px] border border-danger/40 bg-danger/10 px-4 py-3 font-mono text-xs text-danger">
+        <p role="alert" className="rounded-xl border border-danger/40 bg-danger/10 px-4 py-3 font-mono text-xs text-danger">
           {t.form.error}
         </p>
       )}
