@@ -67,7 +67,7 @@ export default function Modal({ open, onClose, title, closeLabel, children }: Mo
           <span className="h-3 w-3 rounded-full bg-accent/80" />
           <span className="ml-3 truncate font-mono text-xs text-muted">{title}</span>
           <div className="ml-auto shrink-0">
-            <Tooltip label={closeLabel} align="end">
+            <Tooltip label={closeLabel} align="end" showOnFocus={false}>
               <button
                 type="button"
                 onClick={onClose}

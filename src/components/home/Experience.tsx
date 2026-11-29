@@ -5,6 +5,7 @@ import { runStateTransition } from '../../lib/viewTransition'
 import Section from '../ui/Section'
 import SectionTitle from '../ui/SectionTitle'
 import Window from '../ui/Window'
+import ExperiencePicker from './ExperiencePicker'
 
 // Elenco puntato "+ voce" (con etichetta in grassetto facoltativa)
 function ItemList({ items }: { items: ExperienceItem[] }) {
@@ -29,28 +30,34 @@ export default function Experience() {
   const [active, setActive] = useState(0)
   const list = experiences[lang]
   const exp = list[active]
+  const commitNumber = (i: number) => String(list.length - i).padStart(2, '0')
+  const select = (i: number) => i !== active && runStateTransition(() => setActive(i))
   return (
     <Section id="experience">
       <SectionTitle n="03." label={t.sections.experience} />
       <div className="grid gap-8 md:grid-cols-[280px_1fr]">
-        <div className="flex gap-2 overflow-x-auto md:flex-col">
+        {/* schermi piccoli: una esperienza alla volta, si scorre in verticale (effetto a ruota) */}
+        <ExperiencePicker list={list} active={active} onChange={setActive} />
+
+        {/* schermi grandi: elenco verticale a sinistra con tutte le voci */}
+        <div className="hidden gap-2 md:flex md:flex-col">
           {list.map((e, i) => (
             <button
               key={e.title}
-              onClick={() => i !== active && runStateTransition(() => setActive(i))}
+              onClick={() => select(i)}
               aria-pressed={i === active}
               className={`glow-card shrink-0 rounded-(--radius) border px-4 py-3 text-left ${
                 i === active ? 'border-accent bg-accent/10' : 'border-line bg-surface text-muted'
               }`}
             >
-              <span className="block font-mono text-[11px] text-accent">● commit {String(list.length - i).padStart(2, '0')}</span>
+              <span className="block font-mono text-[11px] text-accent">● commit {commitNumber(i)}</span>
               <span className="mt-1 block text-sm font-semibold text-fg">{e.title}</span>
               <span className="block font-mono text-xs">{e.period}</span>
             </button>
           ))}
         </div>
         <Window title={`git show ${exp.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>
-          <article className="p-6 md:p-8">
+          <article key={active} className="exp-fade p-6 md:p-8">
             <h3 className="text-2xl font-bold">{exp.name}</h3>
             <p className="mt-1 font-mono text-sm text-accent">{exp.period}</p>
             <hr className="my-5 border-line" />

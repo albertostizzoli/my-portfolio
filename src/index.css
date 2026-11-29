@@ -194,6 +194,9 @@ body {
 /* ---------- scrollbar a tema ---------- */
 html {
   color-scheme: dark;
+  /* riserva sempre lo spazio della barra di scorrimento: quando la modale blocca lo scroll
+     (overflow: hidden) la barra sparisce e, senza questa riga, la pagina si sposterebbe di qualche pixel */
+  scrollbar-gutter: stable;
 }
 :root[data-theme='light'] {
   color-scheme: light;
@@ -279,4 +282,42 @@ html {
 /* con la modale aperta la pagina sotto non scorre */
 html:has(dialog[open]) {
   overflow: hidden;
+}
+
+/* ---------- dettaglio esperienza su schermi piccoli ---------- */
+/* da md in su il cambio usa già la dissolvenza di pagina (View Transitions) */
+@media (max-width: 767px) {
+  .exp-fade {
+    animation: exp-fade 220ms ease-out;
+  }
+}
+@keyframes exp-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* frecce del selettore delle esperienze: un leggero movimento ripetuto invita a scorrere */
+.nudge-up {
+  animation: nudge-up 1.6s ease-in-out infinite;
+}
+.nudge-down {
+  animation: nudge-down 1.6s ease-in-out infinite;
+}
+@keyframes nudge-up {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes nudge-down {
+  50% {
+    transform: translateY(3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nudge-up,
+  .nudge-down {
+    animation: none;
+  }
 }
