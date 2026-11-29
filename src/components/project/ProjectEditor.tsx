@@ -26,11 +26,11 @@ export default function ProjectEditor({ project, slug, active, onChange }: Proje
             role="tab"
             aria-selected={active === tab.id}
             onClick={() => onChange(tab.id)}
-            className={`shrink-0 border-r border-line px-4 py-3 transition-colors duration-200 ${
+            className={`flex-1 border-r border-line px-3 py-3 text-center transition-colors duration-200 max-sm:last:border-r-0 sm:flex-none sm:px-4 ${
               active === tab.id ? 'border-b-2 border-b-accent bg-surface text-fg' : 'text-muted hover:text-fg'
             }`}
           >
-            <span className="mr-2 text-muted">{i + 1}</span>
+            <span className="mr-2 hidden text-muted sm:inline">{i + 1}</span>
             {t.project.tabs[tab.id]}
           </button>
         ))}
