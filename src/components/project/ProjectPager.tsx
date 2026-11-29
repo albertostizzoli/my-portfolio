@@ -2,7 +2,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import type { Project } from '../../data/projects'
 import SmoothLink from '../ui/SmoothLink'
 
-interface ProjectPagerProps {
+type ProjectPagerProps = {
   previous: Project | undefined
   next: Project | undefined
 }

@@ -8,7 +8,7 @@ export default function NotFoundPage() {
   const { t } = usePreferences()
   const { pathname } = useLocation()
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-bg px-5 text-center font-mono text-fg">
+    <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-5 text-center font-mono text-fg">
       <div className="absolute right-5 top-5">
         <PrefsControls />
       </div>

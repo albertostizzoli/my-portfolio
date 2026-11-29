@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-interface TooltipProps {
+type TooltipProps = {
   /** Testo mostrato nel tooltip */
   label: string
   children: ReactNode

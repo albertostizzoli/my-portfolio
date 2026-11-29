@@ -32,7 +32,7 @@ function projectNames(skill: Skill): string[] {
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex gap-4 border-t border-line py-3 first:border-t-0">
-      <dt className="w-20 shrink-0 text-muted">{label}</dt>
+      <dt className="w-20 shrink-0 text-fg/85">{label}</dt>
       <dd className="m-0 min-w-0 flex-1">{children}</dd>
     </div>
   )
@@ -49,7 +49,7 @@ function SkillDetails({ skill }: { skill: Skill }) {
         <img src={skill.icon} alt="" className="h-14 w-14 shrink-0 object-contain" />
         <div className="min-w-0">
           <h3 className="text-xl font-bold">{skill.name}</h3>
-          <p className="font-mono text-[11px] uppercase tracking-wider text-muted">{skill.type}</p>
+          <p className="font-mono text-[11px] uppercase tracking-wider text-fg/85">{skill.type}</p>
         </div>
       </div>
       <dl className="mt-5 font-mono text-sm">
@@ -57,7 +57,7 @@ function SkillDetails({ skill }: { skill: Skill }) {
           {skill.main ? (
             <span className="text-accent">● {t.skills.inUse}</span>
           ) : (
-            <span className="text-muted">○ {t.skills.notInUse}</span>
+            <span className="text-fg/85">○ {t.skills.notInUse}</span>
           )}
         </Row>
         <Row label={t.skills.level}>
@@ -95,7 +95,7 @@ function SkillCard({ skill, onSelect }: { skill: Skill; onSelect: (skill: Skill)
       <img src={skill.icon} alt={skill.name} className="h-12 w-12 object-contain" />
       <span className="text-sm font-semibold">{skill.name}</span>
       {skill.level && <LevelDots level={skill.level} />}
-      <span className="font-mono text-[10px] uppercase tracking-wider text-muted">{skill.type}</span>
+      <span className="font-mono text-[10px] uppercase tracking-wider text-fg/85">{skill.type}</span>
     </button>
   )
 }
@@ -106,7 +106,7 @@ function Legend() {
   const hasMain = skills.some((s) => s.main)
   const hasLevels = skills.some((s) => s.level)
   return (
-    <p className="mb-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-muted">
+    <p className="mb-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-fg/85">
       <span>{t.skills.hint}</span>
       {hasMain && (
         <span className="flex items-center gap-1.5">

@@ -4,7 +4,7 @@ import type { UiStrings } from '../i18n/ui'
 
 export type Theme = 'dark' | 'light'
 
-export interface Preferences {
+export type Preferences = {
   lang: Lang
   setLang: (lang: Lang) => void
   theme: Theme

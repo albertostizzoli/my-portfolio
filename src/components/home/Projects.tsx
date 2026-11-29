@@ -28,10 +28,10 @@ export default function Projects() {
             <img
               src={p.image}
               alt={p.title}
-              className="absolute inset-0 h-full w-full object-cover opacity-(--media-img-opacity) transition-all duration-500 group-hover:scale-105 group-hover:opacity-(--media-img-opacity-hover)"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-linear-to-t from-(--scrim-from) via-(--scrim-via) to-transparent" />
-            <div className="relative flex h-full flex-col justify-end p-5 text-(--media-fg)">
+            <div className="relative flex h-full flex-col justify-end p-5 text-(--media-fg) [text-shadow:0_1px_6px_rgb(0_0_0/0.6)]">
               <span className="font-mono text-xs text-(--media-accent)">
                 #{String(p.id).padStart(2, '0')} · {p.type}
               </span>

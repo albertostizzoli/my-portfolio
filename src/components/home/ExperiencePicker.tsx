@@ -3,7 +3,7 @@ import { ChevronDown, ChevronUp } from 'lucide-react'
 import type { Experience } from '../../data/experiences'
 import { usePreferences } from '../../context/preferences'
 
-interface ExperiencePickerProps {
+type ExperiencePickerProps = {
   list: Experience[]
   active: number
   onChange: (index: number) => void
@@ -125,13 +125,13 @@ export default function ExperiencePicker({ list, active, onChange }: ExperienceP
               ref={(node) => {
                 cards.current[i] = node
               }}
-              className="flex h-full flex-col justify-center rounded-(--radius) border border-accent bg-accent/10 px-5 py-4 text-center will-change-[transform,opacity,filter]"
+              className="flex h-full flex-col justify-center rounded-(--radius) border border-accent bg-[color-mix(in_srgb,var(--accent)_10%,var(--surface))] px-5 py-4 text-center will-change-[transform,opacity,filter]"
             >
               <span className="block font-mono text-xs text-accent">
                 ● commit {String(list.length - i).padStart(2, '0')} · {i + 1}/{list.length}
               </span>
               <span className="mt-1.5 block truncate text-lg font-semibold text-fg">{e.title}</span>
-              <span className="mt-0.5 block truncate font-mono text-sm text-muted">{e.period}</span>
+              <span className="mt-0.5 block truncate font-mono text-sm text-fg/85">{e.period}</span>
             </div>
           </div>
         ))}

@@ -5,7 +5,7 @@ import { usePreferences } from '../../context/preferences'
 import { GithubIcon } from '../ui/icons'
 import Window from '../ui/Window'
 
-interface ProjectEditorProps {
+type ProjectEditorProps = {
   project: Project
   slug: string
   active: TabId
@@ -37,7 +37,7 @@ export default function ProjectEditor({ project, slug, active, onChange }: Proje
       </div>
 
       <div className="min-h-64 flex-1 p-6" role="tabpanel">
-        {active === 'description' && <p className="leading-relaxed text-muted">{project.description[lang]}</p>}
+        {active === 'description' && <p className="leading-relaxed text-fg/85">{project.description[lang]}</p>}
 
         {active === 'technologies' && (
           <div className="flex flex-wrap gap-2 font-mono text-sm">
@@ -79,7 +79,7 @@ export default function ProjectEditor({ project, slug, active, onChange }: Proje
         )}
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line bg-bg/60 px-4 py-2 font-mono text-[11px] text-muted">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line bg-bg/60 px-4 py-2 font-mono text-[11px] text-fg/85">
         <span>
           <span className="kbd">1</span>–<span className="kbd">4</span> {t.project.hintTabs}
         </span>

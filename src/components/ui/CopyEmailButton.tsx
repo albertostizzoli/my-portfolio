@@ -3,7 +3,7 @@ import { Check, Copy } from 'lucide-react'
 import { contactEmail } from '../../data/profile'
 import { usePreferences } from '../../context/preferences'
 
-interface CopyEmailButtonProps {
+type CopyEmailButtonProps = {
   className?: string
 }
 

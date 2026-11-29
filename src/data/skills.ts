@@ -12,7 +12,7 @@ export type SkillFilter = SkillType | "MAIN";
 /** Livello di conoscenza: 1 = base, 2 = intermedio, 3 = avanzato */
 export type SkillLevel = 1 | 2 | 3;
 
-export interface Skill {
+export type Skill = {
   name: string;
   icon: string;
   type: SkillType;

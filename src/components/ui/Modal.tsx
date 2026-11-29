@@ -2,7 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import { X } from 'lucide-react'
 import Tooltip from './Tooltip'
 
-interface ModalProps {
+type ModalProps = {
   open: boolean
   onClose: () => void
   /** Testo nella barra del titolo della finestra (es. un percorso di file) */

@@ -32,16 +32,22 @@ function ProjectView({ index }: { index: number }) {
   })
 
   return (
-    <div className="min-h-screen bg-bg font-body text-fg">
-      <div className="mx-auto max-w-6xl px-5 pb-16 pt-8 md:px-8">
-        <ProjectTopBar slug={slug} previous={previous} next={next} />
+    <div className="min-h-screen font-body text-fg">
+      <header className="relative">
+        {/* sfumatura leggera: la griglia dello sfondo resta visibile ma più tenue ai bordi dell'intestazione */}
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,color-mix(in_srgb,var(--bg)_30%,transparent)_85%)]" />
+        <div className="relative mx-auto max-w-6xl px-5 pb-10 pt-8 md:px-8">
+          <ProjectTopBar slug={slug} previous={previous} next={next} />
 
-        <p className="font-mono text-sm text-accent">
-          {'//'} {t.project.counter(String(project.id).padStart(2, '0'), projects.length)}
-        </p>
-        <h1 className="mt-2 text-4xl font-bold tracking-tight md:text-6xl">{project.title}</h1>
+          <p className="font-mono text-sm text-accent">
+            {'//'} {t.project.counter(String(project.id).padStart(2, '0'), projects.length)}
+          </p>
+          <h1 className="mt-2 text-4xl font-bold tracking-tight md:text-6xl">{project.title}</h1>
+        </div>
+      </header>
 
-        <div className="mt-10 flex flex-col gap-4">
+      <div className="mx-auto max-w-6xl px-5 pb-16 md:px-8">
+        <div className="flex flex-col gap-4">
           {/* anteprima a tutta larghezza, con la sua proporzione originale */}
           <Window title={`${slug}/preview.png`}>
             <img src={project.image} alt={project.title} className="block w-full" />

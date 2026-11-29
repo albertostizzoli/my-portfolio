@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Loader from './components/Loader'
+import GridGlow from './components/ui/GridGlow'
 import ScrollManager from './components/ScrollManager'
 import { PreferencesProvider } from './context/PreferencesProvider'
 import HomePage from './pages/HomePage'
@@ -24,6 +25,7 @@ export default function App() {
         <Loader />
       ) : (
         <BrowserRouter>
+          <GridGlow />
           <ScrollManager />
           <Routes>
             <Route path="/" element={<HomePage />} />

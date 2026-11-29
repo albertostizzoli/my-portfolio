@@ -5,7 +5,7 @@ import PrefsControls from '../layout/PrefsControls'
 import SmoothLink from '../ui/SmoothLink'
 import Tooltip from '../ui/Tooltip'
 
-interface ProjectTopBarProps {
+type ProjectTopBarProps = {
   slug: string
   previous: Project | undefined
   next: Project | undefined
@@ -13,7 +13,7 @@ interface ProjectTopBarProps {
 
 const ARROW_BASE = 'flex h-9 w-9 items-center justify-center rounded-[10px] border border-line bg-surface'
 
-interface ArrowProps {
+type ArrowProps = {
   target: Project | undefined
   direction: 'prev' | 'next'
 }
@@ -61,7 +61,7 @@ export default function ProjectTopBar({ slug, previous, next }: ProjectTopBarPro
         <ArrowLeft size={16} /> {t.project.back} <span className="kbd">Esc</span>
       </SmoothLink>
       <div className="flex flex-wrap items-center gap-4">
-        <p className="text-muted">
+        <p className="text-fg/85">
           <span className="text-accent">~/</span>
           {t.project.breadcrumb}/<span className="text-fg">{slug}</span>
         </p>

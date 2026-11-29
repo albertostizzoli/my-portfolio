@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-interface WindowProps {
+type WindowProps = {
   /** Testo della barra del titolo (es. un percorso di file) */
   title: string
   children: ReactNode

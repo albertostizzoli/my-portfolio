@@ -1,7 +1,7 @@
 import { FileText } from 'lucide-react'
 import type { SocialLink } from '../../data/profile'
 
-interface IconProps {
+type IconProps = {
   size?: number
 }
 

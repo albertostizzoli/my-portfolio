@@ -22,7 +22,7 @@ export default function HomePage() {
     '5': scrollTo('contact'),
   })
   return (
-    <div className="min-h-screen bg-bg font-body text-fg">
+    <div className="min-h-screen font-body text-fg">
       <Navbar />
       <main>
         {/* key={lang}: al cambio lingua la digitazione dell'hero riparte da capo */}

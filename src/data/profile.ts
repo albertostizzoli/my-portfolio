@@ -1,18 +1,18 @@
 import type { Localized } from "../i18n/types";
 
-export interface SocialLink {
+export type SocialLink = {
   label: Localized<string>;
   href: string;
   icon: "github" | "cv" | "linkedin";
 }
 
-export interface NavItem {
+export type NavItem = {
   index: string;
   label: Localized<string>;
   id: string;
 }
 
-export interface AboutBlock {
+export type AboutBlock = {
   title: string;
   text: string;
 }

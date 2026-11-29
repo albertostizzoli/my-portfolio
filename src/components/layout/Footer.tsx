@@ -8,7 +8,7 @@ const CURRENT_YEAR = new Date().getFullYear()
 export default function Footer() {
   const { lang } = usePreferences()
   return (
-    <footer className="border-t border-line py-14 text-center">
+    <footer className="bg-linear-to-b from-bg/30 to-bg/95 py-14 text-center">
       <ul className="mb-6 flex justify-center gap-4">
         {socialLinks.map((s) => (
           <li key={s.href}>
@@ -24,7 +24,7 @@ export default function Footer() {
           </li>
         ))}
       </ul>
-      <p className="font-mono text-sm text-muted">
+      <p className="font-mono text-sm text-fg/85">
         <span className="text-accent">©</span>
         {CURRENT_YEAR} Alberto Stizzoli
       </p>

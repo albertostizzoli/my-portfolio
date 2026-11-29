@@ -16,7 +16,7 @@ export default function Contact() {
         <div className="glow-card flex flex-col justify-between gap-8 rounded-(--radius) border border-line bg-surface p-6 md:col-span-2 md:p-8">
           <div>
             <h3 className="text-2xl font-bold">{t.contact.title}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted">{t.contact.body}</p>
+            <p className="mt-3 text-sm leading-relaxed text-fg/85">{t.contact.body}</p>
           </div>
           <div className="space-y-3">
             <CopyEmailButton className="w-full justify-center" />

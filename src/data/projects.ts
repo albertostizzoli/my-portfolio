@@ -2,7 +2,7 @@ import type { Localized } from "../i18n/types";
 
 export type ProjectType = "FRONT-END" | "BACK-END" | "FULL-STACK";
 
-export interface Project {
+export type Project = {
   id: number;
   title: string;
   image: string;

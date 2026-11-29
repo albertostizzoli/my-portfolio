@@ -20,8 +20,8 @@
 :root {
   --bg: #090a0f;
   --surface: #12141c;
-  --fg: #e8eaf0;
-  --muted: #8a90a2;
+  --fg: #f8fafc;
+  --muted: #b3b9c8;
   --line: #232734;
   --accent: #a3e635;
   --accent-fg: #0b0d12;
@@ -29,12 +29,10 @@
   --danger: #f87171;
   --tok-key: #7dd3fc;
   --tok-num: #fcd34d;
-  /* card con foto: immagine attenuata e sfumatura dello sfondo (tema scuro) */
-  --media-img-opacity: 0.5;
-  --media-img-opacity-hover: 0.7;
+  /* card con foto: sfumatura in basso dietro al testo (tema scuro) */
   --scrim-from: var(--bg);
   --scrim-via: color-mix(in srgb, var(--bg) 60%, transparent);
-  --media-fg: var(--fg);
+  --media-fg: #ffffff;
   --media-accent: var(--accent);
   --media-chip-bg: color-mix(in srgb, var(--bg) 70%, transparent);
   --media-chip-border: var(--line);
@@ -58,8 +56,6 @@
   --tok-key: #0550ae;
   --tok-num: #953800;
   /* tema chiaro: foto a piena luminosità, scrim scuro e testo chiaro in basso */
-  --media-img-opacity: 1;
-  --media-img-opacity-hover: 1;
   --scrim-from: rgb(0 0 0 / 0.82);
   --scrim-via: rgb(0 0 0 / 0.35);
   --media-fg: #ffffff;
@@ -319,5 +315,53 @@ html:has(dialog[open]) {
   .nudge-up,
   .nudge-down {
     animation: none;
+  }
+}
+
+/* Sfondo a griglia con bagliore che segue il puntatore (componente GridGlow).
+   ::before = griglia sempre visibile; ::after = versione in colore accento, mostrata
+   solo attorno al puntatore tramite una maschera radiale centrata su --mx / --my. */
+.grid-bg {
+  --grid-size: 44px;
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+}
+.grid-bg::before,
+.grid-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.grid-bg::before {
+  background-image:
+    radial-gradient(circle at 0 0, color-mix(in srgb, var(--fg) 38%, transparent) 1.6px, transparent 2.2px),
+    linear-gradient(color-mix(in srgb, var(--fg) 10%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--fg) 10%, transparent) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+}
+.grid-bg::after {
+  background-image:
+    radial-gradient(circle 320px at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 12%, transparent), transparent),
+    radial-gradient(circle at 0 0, color-mix(in srgb, var(--accent) 80%, transparent) 2px, transparent 2.8px),
+    linear-gradient(color-mix(in srgb, var(--accent) 43%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 43%, transparent) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    var(--grid-size) var(--grid-size),
+    var(--grid-size) var(--grid-size),
+    var(--grid-size) var(--grid-size);
+  mask-image: radial-gradient(circle 235px at var(--mx, 50%) var(--my, 50%), #000 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.grid-bg[data-active='true']::after {
+  opacity: 1;
+}
+/* schermi senza mouse (telefoni, tablet): niente bagliore, resta solo la griglia */
+@media (hover: none) {
+  .grid-bg::after {
+    display: none;
   }
 }

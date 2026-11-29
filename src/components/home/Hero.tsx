@@ -10,24 +10,18 @@ export default function Hero() {
   const [hello, name, job] = useTypewriter(heroPhrases[lang])
   const cv = socialLinks.find((s) => s.icon === 'cv')
   return (
-    <section
-      id="home"
-      className="relative flex min-h-[88vh] items-center overflow-hidden"
-      style={{
-        backgroundImage: 'linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px)',
-        backgroundSize: '48px 48px',
-      }}
-    >
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,var(--bg)_75%)]" />
+    <section id="home" className="relative flex min-h-[88vh] items-center overflow-hidden">
+      {/* sfumatura leggera: la griglia resta visibile ma più tenue ai bordi della sezione */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,color-mix(in_srgb,var(--bg)_60%,transparent)_85%)]" />
       <div className="relative mx-auto w-full max-w-6xl px-5 md:px-8">
-        <p className="font-mono text-sm text-muted md:text-base">
+        <p className="font-mono text-sm text-fg/85 md:text-base">
           <span className="text-accent">visitor@portfolio</span>:<span className="text-info">~</span>$ whoami
         </p>
         <p className="mt-3 font-mono text-lg text-accent">
           {'//'} {hello}&nbsp;
         </p>
         <h1 className="mt-1 text-5xl font-bold leading-none tracking-tight md:text-8xl">{name}&nbsp;</h1>
-        <p className="mt-6 font-mono text-xl text-muted md:text-2xl">
+        <p className="mt-6 font-mono text-xl text-fg/85 md:text-2xl">
           <span className="text-accent">{'>'}</span> {job}
           <span className="caret ml-1 inline-block h-[1em] w-[0.5em] translate-y-[0.15em] bg-accent" />
         </p>
@@ -45,7 +39,7 @@ export default function Hero() {
           )}
           <CopyEmailButton />
         </div>
-        <p className="mt-8 hidden items-center gap-2 font-mono text-sm text-muted md:flex">
+        <p className="mt-8 hidden items-center gap-2 font-mono text-sm text-fg/85 md:flex">
           {t.hero.hintBefore} <span className="kbd">1</span>–<span className="kbd">5</span> {t.hero.hintAfter}
         </p>
       </div>

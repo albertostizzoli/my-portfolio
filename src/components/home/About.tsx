@@ -20,7 +20,7 @@ export default function About() {
         {aboutBlocks[lang].map((b) => (
           <div key={b.title} className="glow-card rounded-(--radius) border border-line bg-surface p-6 md:col-span-2">
             <h3 className="text-xl font-bold">{b.title}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted">{b.text}</p>
+            <p className="mt-3 text-sm leading-relaxed text-fg/85">{b.text}</p>
           </div>
         ))}
       </div>

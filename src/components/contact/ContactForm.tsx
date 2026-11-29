@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Check, Send } from 'lucide-react'
 import { usePreferences } from '../../context/preferences'
 
-interface FormValues {
+type FormValues = {
   name: string
   email: string
   message: string
@@ -92,7 +92,7 @@ export default function ContactForm() {
           <Check size={28} />
         </span>
         <p className="text-lg font-bold">{t.form.successTitle}</p>
-        <p className="text-sm text-muted">{t.form.successText}</p>
+        <p className="text-sm text-fg/85">{t.form.successText}</p>
         <button onClick={() => setStatus('idle')} className="mt-2 text-xs text-accent underline-offset-4 hover:underline">
           {t.form.again}
         </button>
@@ -111,7 +111,7 @@ export default function ContactForm() {
       </p>
 
       <div>
-        <label htmlFor="name" className="mb-1.5 block font-mono text-xs text-muted">
+        <label htmlFor="name" className="mb-1.5 block font-mono text-xs text-fg/85">
           <span className="text-accent">const</span> name =
         </label>
         <input
@@ -130,7 +130,7 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="email" className="mb-1.5 block font-mono text-xs text-muted">
+        <label htmlFor="email" className="mb-1.5 block font-mono text-xs text-fg/85">
           <span className="text-accent">const</span> email =
         </label>
         <input
@@ -149,7 +149,7 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="message" className="mb-1.5 block font-mono text-xs text-muted">
+        <label htmlFor="message" className="mb-1.5 block font-mono text-xs text-fg/85">
           <span className="text-accent">const</span> message =
         </label>
         <textarea

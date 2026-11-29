@@ -14,7 +14,7 @@ function ItemList({ items }: { items: ExperienceItem[] }) {
       {items.map((it) => (
         <li key={it.text} className="flex gap-3 text-sm">
           <span className="font-mono text-accent">+</span>
-          <span className="text-muted">
+          <span className="text-fg/85">
             {it.label && <strong className="text-fg">{it.label} </strong>}
             {it.text}
           </span>
@@ -47,7 +47,7 @@ export default function Experience() {
               onClick={() => select(i)}
               aria-pressed={i === active}
               className={`glow-card shrink-0 rounded-(--radius) border px-4 py-3 text-left ${
-                i === active ? 'border-accent bg-accent/10' : 'border-line bg-surface text-muted'
+                i === active ? 'border-accent bg-[color-mix(in_srgb,var(--accent)_10%,var(--surface))]' : 'border-line bg-surface text-fg/85'
               }`}
             >
               <span className="block font-mono text-[11px] text-accent">● commit {commitNumber(i)}</span>
@@ -61,7 +61,7 @@ export default function Experience() {
             <h3 className="text-2xl font-bold">{exp.name}</h3>
             <p className="mt-1 font-mono text-sm text-accent">{exp.period}</p>
             <hr className="my-5 border-line" />
-            <p className="leading-relaxed text-muted">{exp.intro}</p>
+            <p className="leading-relaxed text-fg/85">{exp.intro}</p>
             {exp.listHeading && <h4 className="mt-6 font-mono text-sm font-bold text-accent">{`# ${exp.listHeading}`}</h4>}
             <ItemList items={exp.items} />
           </article>

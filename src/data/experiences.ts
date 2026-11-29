@@ -1,11 +1,11 @@
 import type { Localized } from "../i18n/types";
 
-export interface ExperienceItem {
+export type ExperienceItem = {
   label?: string;
   text: string;
 }
 
-export interface Experience {
+export type Experience = {
   title: string;
   name: string;
   period: string;
