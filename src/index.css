@@ -142,6 +142,9 @@ body {
   stroke-width: 1.5;
   stroke-dasharray: 600;
   stroke-dashoffset: 600;
+}
+/* le animazioni partono solo con .loader-run (font pronto) */
+.loader-run .loader-text {
   animation:
     loader-draw 1.6s ease-in-out 0.3s forwards,
     loader-fill 0.6s ease-out 1.7s forwards;
@@ -149,9 +152,11 @@ body {
 .loader-bar {
   transform-origin: left;
   transform: scaleX(0);
+}
+.loader-run .loader-bar {
   animation: loader-progress 2.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
-.loader-root {
+.loader-root.loader-run {
   animation: loader-out 0.4s ease-in 2.6s forwards;
 }
 @keyframes loader-draw {

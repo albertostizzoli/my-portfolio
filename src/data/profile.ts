@@ -30,7 +30,7 @@ export const socialLinks: SocialLink[] = [
   },
   {
     label: { it: "Curriculum", en: "Resume" },
-    href: "https://drive.google.com/file/d/1TpZDRSSg8LEIcw5FZbnLuu_QxrymrueQ/view?usp=drive_link",
+    href: "https://drive.google.com/file/d/1qMkYVjp6Hr7E3ksI6cmfrQ5N_6mHwFP6/view?usp=drive_link",
     icon: "cv",
   },
   {

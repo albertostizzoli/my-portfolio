@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Loader from './components/Loader'
 import GridGlow from './components/ui/GridGlow'
@@ -8,8 +8,6 @@ import { projects } from './data/projects'
 import HomePage from './pages/HomePage'
 import NotFoundPage from './pages/NotFoundPage'
 import ProjectPage from './pages/ProjectPage'
-
-const LOADER_DURATION_MS = 3000
 
 // Rotte che esistono davvero: la home e /project/:id con un id presente tra i progetti
 function isKnownRoute(pathname: string) {
@@ -25,18 +23,14 @@ const SHOW_LOADER = isKnownRoute(window.location.pathname)
 export default function App() {
   const [loading, setLoading] = useState(SHOW_LOADER)
 
-  // il loader "Benvenuto" / "Welcome" resta visibile 3 secondi, come nel vecchio sito Vue.
+  // il loader "Benvenuto" / "Welcome" si chiude da solo a fine animazione (circa 3 secondi).
   // Se l'indirizzo non esiste (404) si salta: la pagina compare subito con una dissolvenza graduale.
-  useEffect(() => {
-    if (!SHOW_LOADER) return
-    const id = setTimeout(() => setLoading(false), LOADER_DURATION_MS)
-    return () => clearTimeout(id)
-  }, [])
+  const done = useCallback(() => setLoading(false), [])
 
   return (
     <PreferencesProvider>
       {loading ? (
-        <Loader />
+        <Loader onDone={done} />
       ) : (
         <BrowserRouter>
           <GridGlow />
