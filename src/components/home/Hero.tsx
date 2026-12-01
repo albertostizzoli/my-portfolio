@@ -11,8 +11,6 @@ export default function Hero() {
   const cv = socialLinks.find((s) => s.icon === 'cv')
   return (
     <section id="home" className="relative flex min-h-[88vh] items-center overflow-hidden">
-      {/* sfumatura leggera: la griglia resta visibile ma più tenue ai bordi della sezione */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,color-mix(in_srgb,var(--bg)_60%,transparent)_85%)]" />
       <div className="relative mx-auto w-full max-w-6xl px-5 md:px-8">
         <p className="font-mono text-sm text-fg/85 md:text-base">
           <span className="text-accent">visitor@portfolio</span>:<span className="text-info">~</span>$ whoami

@@ -30,7 +30,7 @@ export const socialLinks: SocialLink[] = [
   },
   {
     label: { it: "Curriculum", en: "Resume" },
-    href: "https://drive.google.com/file/d/1W5MBbgpuE20l98RJdltTdPeXtHvkwAFO/view?usp=drive_link",
+    href: "https://drive.google.com/file/d/1TpZDRSSg8LEIcw5FZbnLuu_QxrymrueQ/view?usp=drive_link",
     icon: "cv",
   },
   {
@@ -57,21 +57,21 @@ export const aboutBlocks: Localized<AboutBlock[]> = {
   it: [
     {
       title: "🌟 Il mio percorso",
-      text: "Ho iniziato ad avvicinarmi al mondo della programmazione spinto dalla pura curiosità, ma con il tempo mi sono appassionato nel creare esperienze digitali funzionali e intuitive. Per approfondire le mie conoscenze, ho seguito un corso di Web Development, che mi ha fornito una solida base nelle tecnologie fondamentali per lo sviluppo web. Questa esperienza si è consolidata lavorando su una varietà di progetti, che mi ha permesso di approfondire diverse tecnologie e approcci, sviluppando un'abilità nel creare soluzioni scalabili e robuste.",
+      text: "Mi sono avvicinato alla programmazione per pura curiosità e, con il tempo, mi sono appassionato a creare esperienze digitali semplici da usare. Un corso di Web Development mi ha dato una solida base nelle tecnologie fondamentali, che ho consolidato lavorando su progetti diversi e imparando strumenti e approcci nuovi.",
     },
     {
       title: "🚀 Cosa mi motiva",
-      text: "Quello che amo dello sviluppo web è la possibilità di trasformare idee in realtà. La soddisfazione di vedere un'applicazione prendere forma e funzionare esattamente come previsto è ciò che mi spinge a migliorarmi ogni giorno. Sono motivato dalla continua possibilità di apprendere e applicare nuove tecnologie per creare soluzioni sempre più efficienti e innovative. Ogni progetto rappresenta una nuova sfida, un'opportunità di esplorare e risolvere problemi complessi, che mi stimola a crescere professionalmente e ad adattarmi rapidamente ai cambiamenti del settore.",
+      text: "Quello che amo dello sviluppo web è trasformare un'idea in qualcosa che funziona: vedere un'applicazione prendere forma e comportarsi come previsto è ciò che mi spinge a migliorare ogni giorno. Ogni progetto è l'occasione per imparare nuove tecnologie e crescere, adattandomi ai cambiamenti del settore.",
     },
   ],
   en: [
     {
       title: "🌟 My journey",
-      text: "I started getting closer to the world of programming driven by pure curiosity, but over time I became passionate about creating functional and intuitive digital experiences. To deepen my knowledge, I took a Web Development course, which gave me a solid foundation in the fundamental technologies of web development. This experience was consolidated by working on a variety of projects, which allowed me to explore different technologies and approaches, developing the ability to create scalable and robust solutions.",
+      text: "I got into programming out of pure curiosity and, over time, grew passionate about building digital experiences that are simple to use. A Web Development course gave me a solid foundation in the core technologies, which I strengthened by working on a variety of projects and learning new tools and approaches.",
     },
     {
       title: "🚀 What motivates me",
-      text: "What I love about web development is the possibility of turning ideas into reality. The satisfaction of seeing an application take shape and work exactly as intended is what pushes me to improve every day. I am motivated by the constant opportunity to learn and apply new technologies to create ever more efficient and innovative solutions. Every project is a new challenge, an opportunity to explore and solve complex problems, which stimulates me to grow professionally and to adapt quickly to changes in the industry.",
+      text: "What I love about web development is turning an idea into something that works: seeing an application take shape and behave as intended is what pushes me to improve every day. Every project is a chance to learn new technologies and grow, while adapting to changes in the industry.",
     },
   ],
 };

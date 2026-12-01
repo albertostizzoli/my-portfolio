@@ -8,7 +8,7 @@ const CURRENT_YEAR = new Date().getFullYear()
 export default function Footer() {
   const { lang } = usePreferences()
   return (
-    <footer className="bg-linear-to-b from-bg/30 to-bg/95 py-14 text-center">
+    <footer className="py-14 text-center">
       <ul className="mb-6 flex justify-center gap-4">
         {socialLinks.map((s) => (
           <li key={s.href}>
@@ -16,7 +16,7 @@ export default function Footer() {
               <a
                 href={s.href}
                 aria-label={s.label[lang]}
-                className="glow-card flex h-12 w-12 items-center justify-center rounded-full border border-line text-muted hover:text-accent"
+                className="glow-card flex h-12 w-12 items-center justify-center rounded-full border border-muted/60 text-muted hover:text-accent"
               >
                 <SocialIcon icon={s.icon} size={20} />
               </a>

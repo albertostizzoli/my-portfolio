@@ -9,14 +9,14 @@ export type SkillType =
 
 export type SkillFilter = SkillType | "MAIN";
 
-/** Livello di conoscenza: 1 = base, 2 = intermedio, 3 = avanzato */
-export type SkillLevel = 1 | 2 | 3;
+/** Livello di conoscenza: 1 = nozioni, 2 = base, 3 = intermedio, 4 = avanzato */
+export type SkillLevel = 1 | 2 | 3 | 4;
 
 export type Skill = {
   name: string;
   icon: string;
   type: SkillType;
-  /** Competenza che uso nel lavoro attuale (evidenziata e filtrabile con "Principali") */
+  /** Competenza che uso nel lavoro attuale (evidenziata e filtrabile con "In uso") */
   main?: boolean;
   /** Livello di conoscenza (facoltativo: se manca, non viene mostrato) */
   level?: SkillLevel;
@@ -24,14 +24,14 @@ export type Skill = {
   usedIn?: string[];
   /** Etichetta con cui la competenza compare nei progetti (campo `skills` di projects.ts) */
   projectTag?: string;
-}
+};
 
 export const skillFilters: {
   value: SkillFilter | "";
   label: Localized<string>;
 }[] = [
   { value: "", label: { it: "Tutte", en: "All" } },
-  { value: "MAIN", label: { it: "Principali", en: "Main" } },
+  { value: "MAIN", label: { it: "In uso", en: "In use" } },
   { value: "FRONT-END", label: { it: "Front-End", en: "Front-End" } },
   { value: "MOBILE", label: { it: "Mobile", en: "Mobile" } },
   { value: "BACK-END", label: { it: "Back-End", en: "Back-End" } },
@@ -72,7 +72,7 @@ export const skills: Skill[] = [
     icon: "/skills/bootstrap.svg",
     type: "FRONT-END",
     projectTag: "BOOTSTRAP",
-    level: 3,
+    level: 2,
     usedIn: ["Boolean"],
   },
   {
@@ -96,7 +96,7 @@ export const skills: Skill[] = [
     name: "TypeScript",
     icon: "/skills/typescript.svg",
     type: "FRONT-END",
-    level: 1,
+    level: 2,
     usedIn: ["Edalab S.R.L."],
     main: true,
   },
@@ -182,14 +182,14 @@ export const skills: Skill[] = [
     icon: "/skills/mysql.svg",
     type: "DATABASE",
     projectTag: "MySQL",
-    level: 1,
+    level: 2,
     usedIn: ["Boolean"],
   },
   {
     name: "PostgreSQL",
     icon: "/skills/postgresql.png",
     type: "DATABASE",
-    level: 1,
+    level: 2,
     usedIn: ["Validus S.R.L."],
   },
   {
@@ -217,14 +217,14 @@ export const skills: Skill[] = [
     name: "Linux",
     icon: "/skills/linux.svg",
     type: "DEVOPS & TOOLS",
-    level: 1,
+    level: 2,
     usedIn: ["Validus S.R.L.", "Edalab S.R.L."],
   },
   {
     name: "macOS",
     icon: "/skills/macos.svg",
     type: "DEVOPS & TOOLS",
-    level: 1,
+    level: 2,
     usedIn: ["Edalab S.R.L."],
     main: true,
   },

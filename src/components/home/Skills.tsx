@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { projects } from '../../data/projects'
 import { skillFilters, skills, type Skill, type SkillFilter, type SkillLevel } from '../../data/skills'
 import { usePreferences } from '../../context/preferences'
@@ -7,7 +7,7 @@ import Modal from '../ui/Modal'
 import Section from '../ui/Section'
 import SectionTitle from '../ui/SectionTitle'
 
-const LEVELS: SkillLevel[] = [1, 2, 3]
+const LEVELS: SkillLevel[] = [1, 2, 3, 4]
 
 const slugOf = (skill: Skill) => skill.name.toLowerCase().replace(/\s+/g, '-')
 
@@ -62,10 +62,14 @@ function SkillDetails({ skill }: { skill: Skill }) {
         </Row>
         <Row label={t.skills.level}>
           {skill.level ? (
-            <span className="flex items-center gap-2">
-              <LevelDots level={skill.level} />
-              {t.skills.levels[skill.level]}
-            </span>
+            <>
+              <span className="flex items-center gap-2">
+                <LevelDots level={skill.level} />
+                {t.skills.levels[skill.level]}
+              </span>
+              {/* cosa significa il livello: evita che "Avanzato" venga letto come "senior" */}
+              <span className="mt-1.5 block text-xs leading-snug text-fg/85">{t.skills.levelHints[skill.level]}</span>
+            </>
           ) : (
             <span className="text-muted">—</span>
           )}
@@ -84,7 +88,7 @@ function SkillCard({ skill, onSelect }: { skill: Skill; onSelect: (skill: Skill)
       type="button"
       onClick={() => onSelect(skill)}
       aria-haspopup="dialog"
-      className="glow-card relative flex w-full flex-col items-center gap-3 rounded-(--radius) border border-line bg-bg p-5 outline-none hover:-translate-y-1 focus-visible:border-accent"
+      className="glow-card relative flex w-full flex-col items-center gap-3 rounded-(--radius) border border-line bg-bg px-5 pb-5 pt-8 outline-none hover:-translate-y-1 focus-visible:border-accent"
     >
       {skill.main && (
         <span className="absolute right-3 top-3 flex items-center gap-1 font-mono text-[10px] text-accent">
@@ -97,6 +101,118 @@ function SkillCard({ skill, onSelect }: { skill: Skill; onSelect: (skill: Skill)
       {skill.level && <LevelDots level={skill.level} />}
       <span className="font-mono text-[10px] uppercase tracking-wider text-fg/85">{skill.type}</span>
     </button>
+  )
+}
+
+/**
+ * Schermi piccoli: le competenze scorrono in orizzontale a "pagine" di 4 card (2 colonne x 2 righe)
+ * che occupano tutta la larghezza, senza card che sporgono. Ogni scorrimento si aggancia alla pagina
+ * successiva; sotto, dei pallini indicano la pagina e permettono di spostarsi con un click.
+ * Rotella e trackpad: una pagina per gesto (agli estremi scorre la pagina del sito).
+ */
+const PER_PAGE = 4
+const WHEEL_GESTURE_GAP_MS = 90
+
+function SkillCarousel({ list, onSelect, label }: { list: Skill[]; onSelect: (skill: Skill) => void; label: string }) {
+  const { t } = usePreferences()
+  const box = useRef<HTMLDivElement>(null)
+  const [page, setPage] = useState(0)
+  const pages = Math.ceil(list.length / PER_PAGE)
+  const current = useRef(0) // pagina mostrata
+  const target = useRef(0) // pagina verso cui si sta andando (anche durante uno scorrimento animato)
+  const lastWheel = useRef(0)
+  const settle = useRef<number | undefined>(undefined)
+
+  // larghezza di una pagina = larghezza visibile + spazio tra le colonne
+  const pageWidth = useCallback((el: HTMLElement) => el.clientWidth + (parseFloat(getComputedStyle(el).columnGap) || 0), [])
+  const smooth = () => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth')
+
+  const goTo = useCallback(
+    (index: number) => {
+      const el = box.current
+      if (!el) return
+      target.current = index
+      el.scrollTo({ left: index * pageWidth(el), behavior: smooth() })
+    },
+    [pageWidth],
+  )
+
+  useEffect(() => {
+    const el = box.current
+    if (!el) return
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const atEnd = el.scrollLeft >= el.scrollWidth - el.clientWidth - 1 // l'ultima pagina può essere più corta
+      const index = atEnd ? pages - 1 : Math.min(pages - 1, Math.max(0, Math.round(el.scrollLeft / pageWidth(el))))
+      current.current = index
+      setPage(index)
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+      window.clearTimeout(settle.current)
+      settle.current = window.setTimeout(() => {
+        target.current = current.current
+      }, 120)
+    }
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return // lo scorrimento orizzontale è già gestito dal browser
+      const next = Math.min(pages - 1, Math.max(0, target.current + Math.sign(e.deltaY)))
+      if (next === target.current) return
+      e.preventDefault()
+      const now = performance.now()
+      const newGesture = now - lastWheel.current > WHEEL_GESTURE_GAP_MS
+      lastWheel.current = now
+      if (newGesture) goTo(next)
+    }
+    el.addEventListener('scroll', onScroll, { passive: true })
+    el.addEventListener('wheel', onWheel, { passive: false })
+    return () => {
+      el.removeEventListener('scroll', onScroll)
+      el.removeEventListener('wheel', onWheel)
+      cancelAnimationFrame(raf)
+      window.clearTimeout(settle.current)
+    }
+  }, [goTo, pageWidth, pages])
+
+  return (
+    <div className="md:hidden">
+      {/* il padding verticale evita che l'ombra e il sollevamento in hover vengano tagliati */}
+      <div
+        ref={box}
+        tabIndex={0}
+        role="group"
+        aria-label={label}
+        className="-my-3 grid auto-cols-[calc((100%-1rem)/2)] grid-flow-col grid-rows-2 gap-4 snap-x snap-mandatory overflow-x-auto py-3 outline-none scrollbar-none focus-visible:ring-2 focus-visible:ring-accent [&::-webkit-scrollbar]:hidden"
+      >
+        {list.map((s, i) => (
+          // lo scatto è solo sulla prima colonna di ogni pagina
+          <div key={s.name} className={i % PER_PAGE < 2 ? 'snap-start' : ''}>
+            <SkillCard skill={s} onSelect={onSelect} />
+          </div>
+        ))}
+      </div>
+      {pages > 1 && (
+        <div className="mt-5 flex justify-center">
+          {Array.from({ length: pages }, (_, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => goTo(i)}
+              aria-label={`${t.skills.page} ${i + 1}/${pages}`}
+              aria-current={i === page}
+              className="group flex h-6 items-center px-1 outline-none"
+            >
+              <span
+                className={`h-2 rounded-full transition-all duration-200 group-focus-visible:ring-2 group-focus-visible:ring-accent ${
+                  i === page ? 'w-6 bg-accent' : 'w-2 bg-line group-hover:bg-muted'
+                }`}
+              />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
   )
 }
 
@@ -116,7 +232,7 @@ function Legend() {
       )}
       {hasLevels &&
         LEVELS.map((level) => (
-          <span key={level} className="flex items-center gap-1.5">
+          <span key={level} title={t.skills.levelHints[level]} className="flex items-center gap-1.5">
             <LevelDots level={level} />
             {t.skills.levels[level]}
           </span>
@@ -125,7 +241,7 @@ function Legend() {
   )
 }
 
-// Sezione 02: competenze con filtro per categoria (e "Principali"); un click apre la modale con i dettagli
+// Sezione 02: competenze con filtro per categoria (e "In uso"); un click apre la modale con i dettagli
 export default function Skills() {
   const { t } = usePreferences()
   const [filter, setFilter] = useState<SkillFilter | ''>('')
@@ -146,7 +262,10 @@ export default function Skills() {
       <SectionTitle n="02." label={t.sections.skills} />
       <FilterChips options={skillFilters} value={filter} onChange={setFilter} />
       <Legend />
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+      {/* schermi piccoli: carosello orizzontale; `key` lo riporta all'inizio quando cambia il filtro */}
+      <SkillCarousel key={filter} list={list} onSelect={select} label={t.sections.skills} />
+      {/* schermi grandi: griglia con tutte le competenze */}
+      <div className="hidden gap-4 md:grid md:grid-cols-4 lg:grid-cols-5">
         {list.map((s) => (
           <SkillCard key={s.name} skill={s} onSelect={select} />
         ))}
